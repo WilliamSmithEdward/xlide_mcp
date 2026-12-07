@@ -5,8 +5,8 @@
 #   uv pip compile image.in --universal --generate-hashes --python-version 3.12 -o image.txt
 # Dependabot proposes each new release.
 mcp==2.3.0
-pyopenvba==6.5.0
+pyopenvba==6.6.0
 pyofficeeditor==0.4.1
-pyvbaanalysis==3.0.2
+pyvbaanalysis==3.0.3
 setuptools==84.2.1
 wheel==0.48.0
