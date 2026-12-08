@@ -12,6 +12,6 @@ ruff==0.17.6
 mcp==2.3.0
 pyopenvba==6.6.0
 pyofficeeditor==0.4.1
-pyvbaanalysis==3.0.3
+pyvbaanalysis==3.0.5
 setuptools==84.2.1
 wheel==0.48.0

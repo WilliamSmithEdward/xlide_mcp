@@ -421,9 +421,9 @@ python-multipart==0.0.32 \
     --hash=sha256:be54b7f3fa167bb83e4fcd936b887b708f4e57fe75911c02aebf53efaf8d938e \
     --hash=sha256:ff6d3f776f16878c894e52e107296ffc890e913c611b1a4ec6c44e2821fe2e23
     # via mcp
-pyvbaanalysis==3.0.3 \
-    --hash=sha256:3c0098bb6c3e6f1257d8080038cca4c36c2a54976f0e4d6cbc54914e993752d3 \
-    --hash=sha256:eea2b828ca2163ee461e3476dae2276fe410b09bafe3a7a9b3870edf52f91812
+pyvbaanalysis==3.0.5 \
+    --hash=sha256:434a9ee821561f7fdf05899a8034d17f643a81097139f6503a3a262cb2ba8dce \
+    --hash=sha256:cde981b1788d5eda627b319a265f8f54efbdda7df4b9e3b655beaf642b01534f
     # via -r test.in
 pywin32==312 ; sys_platform == 'win32' \
     --hash=sha256:02ebca0f0242b75292e218065004310d6a477407c09fa449bfe4f6022bc0c0fc \
