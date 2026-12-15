@@ -233,6 +233,19 @@ def test_analyze_source_against_a_project_analyzes_only_the_draft(
     inputs, options = calls[0]
     assert options["only"] == ["Draft"]
     assert {"Draft", "Helpers"} <= {module.module_name for module in inputs}
+    assert options.get("project_name")
+    assert options.get("workbook_sheets") is not None
+
+
+def test_rules_catalogue_includes_pyvbaanalysis_3_1_rules(call: Callable[..., Any]) -> None:
+    everything = call("xlide_rules")
+    assert everything["count"] >= 229
+
+    unused_label = call("xlide_rules", code="unused-label")
+    assert unused_label["rule"]["code"] == "unused-label"
+
+    empty_string = call("xlide_rules", code="empty-string-literal")
+    assert empty_string["rule"]["code"] == "empty-string-literal"
 
 
 def test_analyze_source_replaces_the_module_of_its_name_whatever_the_case(

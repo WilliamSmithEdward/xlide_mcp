@@ -6,7 +6,7 @@ repository must expose and what its answers must mean.
 | File | What it pins | Regenerate with |
 |---|---|---|
 | `tool-surface.json` | Every tool: name, description, argument schema, and whether it writes. | `python tools/export_contract.py` |
-| `conformance.json` | What the answers mean: 143 conformance cases, each a short script of calls and assertions. | `python tools/export_conformance.py` |
+| `conformance.json` | What the answers mean: 146 conformance cases, each a short script of calls and assertions. | `python tools/export_conformance.py` |
 
 Both are **derived from the Python implementation**, never hand-edited. A
 hand-maintained contract drifts the first time someone adds an argument and
@@ -36,15 +36,15 @@ diff rather than a feeling.
 
 ```json
 {
-  "contract_version": "1.2.1",
+  "contract_version": "1.3.0",
   "reference_implementation": "python",
   "digest": "sha256:...",
-  "tool_count": 65,
+  "tool_count": 67,
   "tools": [ { "name": "...", "description": "...", "input_schema": {...}, "annotations": {...} } ],
   "generated_with": {
     "upstream": {
-      "pyOpenVBA": "6.3.3", "pyOfficeEditor": "0.4.1",
-      "pyvbaanalysis": "2.3.1", "pyvbaharness": "1.1.6"
+      "pyOpenVBA": "6.6.1", "pyOfficeEditor": "0.4.1",
+      "pyvbaanalysis": "3.1.0", "pyvbaharness": "1.1.6"
     }
   }
 }
@@ -118,7 +118,7 @@ Excel writes in agreement, and no library can build one. Copy that file.
 `path` walks `a.b[0].c`; a missing step reads as null, so absence is expressible.
 
 A step may instead declare `error_contains`, which requires that step to fail
-with that text in the message. 31 of the 143 conformance cases are refusals: what
+with that text in the message. 32 of the 146 conformance cases are refusals: what
 a server does when asked for something it should not do is as much of the
 contract as what it does when asked for something it should.
 

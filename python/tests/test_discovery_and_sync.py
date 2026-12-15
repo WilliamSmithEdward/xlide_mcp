@@ -186,6 +186,80 @@ def test_structural_validation_failure_is_not_called_unsupported(
     assert "directory record is missing" in refusal.value.message
 
 
+def test_check_file_reports_clean_workbook(call: Callable[..., Any], workbook: Path) -> None:
+    report = call("xlide_check_file", file_path=str(workbook))
+    assert report["ok"] is True
+    assert report["complete"] is True
+    assert report["checked_parts"] > 0
+    assert report["error_count"] == 0
+    assert report["verdict"] == "clean"
+
+
+def test_check_and_repair_file_fix_stale_zip_local_header(
+    call: Callable[..., Any], workbook: Path, workspace: Path
+) -> None:
+    # Corrupt the first ZIP local file header's CRC-32 (offset 14..18) while
+    # leaving the compressed payload and central directory intact.
+    raw = bytearray(workbook.read_bytes())
+    assert raw[:4] == b"PK\x03\x04"
+    raw[14:18] = bytes(b ^ 0xFF for b in raw[14:18])
+    stale = workspace / "Stale.xlsm"
+    stale.write_bytes(bytes(raw))
+
+    checked = call("xlide_check_file", file_path=str(stale))
+    assert checked["ok"] is False
+    assert checked["error_count"] >= 1
+    assert checked["repairable_count"] >= 1
+    assert checked["verdict"] == "problems found"
+    assert "xlide_repair_file" in checked["note"]
+
+    repaired_path = workspace / "Repaired.xlsm"
+    repaired = call(
+        "xlide_repair_file",
+        file_path=str(stale),
+        output_path=str(repaired_path),
+    )
+    assert repaired["repaired"] is True
+    assert repaired["change_count"] >= 1
+    assert repaired["before"]["ok"] is False
+    assert repaired["after"]["ok"] is True
+    assert repaired_path.is_file()
+
+    after = call("xlide_check_file", file_path=str(repaired_path))
+    assert after["ok"] is True
+    assert after["verdict"] == "clean"
+
+
+def test_repair_file_copies_healthy_file_and_refuses_overwrite_or_corruption(
+    call: Callable[..., Any], workbook: Path, workspace: Path
+) -> None:
+    copy_path = workspace / "HealthyCopy.xlsm"
+    copied = call(
+        "xlide_repair_file",
+        file_path=str(workbook),
+        output_path=str(copy_path),
+    )
+    assert copied["repaired"] is False
+    assert copied["change_count"] == 0
+    assert "already healthy" in copied["note"]
+    assert copy_path.read_bytes() == workbook.read_bytes()
+
+    with pytest.raises(ToolFailure) as overwrite:
+        call("xlide_repair_file", file_path=str(workbook), output_path=str(copy_path))
+    assert "already exists" in overwrite.value.message
+
+    corrupt = workspace / "Corrupt.xlsm"
+    corrupt.write_bytes(b"not a zip file at all")
+    with pytest.raises(ToolFailure) as unrepairable:
+        call(
+            "xlide_repair_file",
+            file_path=str(corrupt),
+            output_path=str(workspace / "CantRepair.xlsm"),
+        )
+    assert "Cannot repair" in unrepairable.value.message
+    assert "xlide_check_file" in unrepairable.value.message
+
+
 def test_create_project_never_overwrites(call: Callable[..., Any], workspace: Path) -> None:
     target = workspace / "Fresh.xlsm"
     created = call("xlide_create_project", file_path=str(target))

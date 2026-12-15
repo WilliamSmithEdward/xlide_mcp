@@ -3,6 +3,34 @@
 Notable changes to `xlide-mcp`. The version lives in
 `python/src/xlide_mcp/_version.py`, and a `v*.*.*` tag releases it.
 
+## [1.3.0]
+
+Follows pyOpenVBA 6.6.1, pyOfficeEditor 0.4.1, pyVBAanalysis 3.1.0, pyVBAharness
+1.1.6 and mcp 2.3.0. The server now has 67 tools and 146 conformance cases.
+
+### Added
+
+- `xlide_check_file` checks an Office file's on-disk package and container
+  integrity without opening Office or executing VBA (ZIP payloads and CRCs,
+  local headers, XML without DTDs, OPC content types and internal relationships,
+  CFB streams, and supported VBA sources and forms), with paging for long issue
+  lists.
+- `xlide_repair_file` conservatively repairs stale ZIP local-header CRC and size
+  fields into a new output path after verifying every payload against the
+  central directory, leaving compressed bytes, VBA and signatures untouched and
+  never overwriting an existing file.
+
+### Changed
+
+- `xlide_analyze` and `xlide_analyze_source` (with `file_path`) now pass the
+  full Office project metadata from `pyvbaanalysis.reader.read_office_project`:
+  referenced libraries, referenced VBA projects, project name, saved workbook
+  sheets and project Conditional Compilation Arguments (`#If`).
+- Updated upstream requirements and hash-locked dependency locks to pyOpenVBA
+  6.6.1 (`>=6.5.0,<7`), pyVBAanalysis 3.1.0 (`>=3.1.0,<4`, 229 rules and 232
+  diagnostic codes synced to XLIDE 12.0.0), mcp 2.3.0, and current CI/security
+  tooling pins.
+
 ## [1.2.4]
 
 A performance patch. 65 tools and 143 conformance cases, as in 1.2.3.

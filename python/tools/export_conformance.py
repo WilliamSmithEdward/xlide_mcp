@@ -466,6 +466,48 @@ def cases() -> list[dict[str, Any]]:
         ],
     ))
     out.append(case(
+        "check-file.reports-clean-container",
+        "Container integrity checking verifies ZIP payloads, XML, relationships and VBA "
+        "without opening Office; a healthy workbook reports ok, complete and clean.",
+        "workbook",
+        [step("xlide_check_file", {"file_path": "${fixture}"})],
+        [
+            {"path": "ok", "equals": True},
+            {"path": "complete", "equals": True},
+            {"path": "error_count", "equals": 0},
+            {"path": "verdict", "equals": "clean"},
+        ],
+    ))
+    out.append(case(
+        "repair-file.copies-healthy-file-to-new-path",
+        "Repairing a healthy file writes an unchanged copy to a new output path and "
+        "reports zero changes.",
+        "workbook",
+        [
+            step(
+                "xlide_repair_file",
+                {"file_path": "${fixture}", "output_path": "${folder:repaired-copy}"},
+            )
+        ],
+        [
+            {"path": "repaired", "equals": False},
+            {"path": "change_count", "equals": 0},
+            {"path": "after.ok", "equals": True},
+        ],
+    ))
+    out.append(case(
+        "repair-file.refuses-existing-output",
+        "Repair never overwrites the original file or any existing output file.",
+        "workbook",
+        [
+            step(
+                "xlide_repair_file",
+                {"file_path": "${fixture}", "output_path": "${fixture}"},
+                error_contains="already exists",
+            )
+        ],
+    ))
+    out.append(case(
         "page-setup.reports-print-settings",
         "The sheet's print settings are readable without opening Excel.",
         "workbook",

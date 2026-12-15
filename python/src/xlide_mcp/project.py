@@ -481,6 +481,61 @@ def referenced_hosts(handle: Any, info: HostInfo) -> list[str] | None:
     return referenced_host_tokens(info.host, libids)
 
 
+@dataclass(frozen=True)
+class AnalysisContext:
+    """Project-level metadata passed into pyvbaanalysis.analyze_project."""
+
+    referenced_hosts: list[str] | None = None
+    referenced_libraries: list[str] | None = None
+    referenced_projects: list[str] | None = None
+    project_name: str | None = None
+    workbook_sheets: list[Any] | None = None
+    conditional_compilation: Any = None
+
+    def kwargs(self) -> dict[str, Any]:
+        out: dict[str, Any] = {"referenced_hosts": self.referenced_hosts}
+        if self.referenced_libraries is not None:
+            out["referenced_libraries"] = self.referenced_libraries
+        if self.referenced_projects is not None:
+            out["referenced_projects"] = self.referenced_projects
+        if self.project_name is not None:
+            out["project_name"] = self.project_name
+        if self.workbook_sheets is not None:
+            out["workbook_sheets"] = self.workbook_sheets
+        if self.conditional_compilation is not None:
+            out["conditional_compilation"] = self.conditional_compilation
+        return out
+
+
+def analysis_context(path: Path, handle: Any, info: HostInfo) -> AnalysisContext:
+    """Read project metadata for static analysis: references, sheets, project name and #If args.
+
+    Delegates to pyvbaanalysis.reader.read_office_project for Office files so the
+    analyzer gets the same full context (referenced libraries, referenced VBA
+    projects, workbook sheets, project name, and Conditional Compilation Arguments)
+    that analyze_office_file provides. Falls back to referenced_hosts alone if the
+    file is a VB6 project, has no VBA project, or cannot be read by the reader.
+    """
+    if info.host == "vb6" or not has_project(handle, info):
+        return AnalysisContext(referenced_hosts=referenced_hosts(handle, info))
+
+    from pyvbaanalysis.reader import read_office_project
+
+    try:
+        office_project = read_office_project(path)
+    except Exception:
+        return AnalysisContext(referenced_hosts=referenced_hosts(handle, info))
+
+    return AnalysisContext(
+        referenced_hosts=office_project.referenced_hosts,
+        referenced_libraries=office_project.referenced_libraries,
+        referenced_projects=office_project.referenced_projects,
+        project_name=office_project.project_name,
+        workbook_sheets=office_project.workbook_sheets,
+        conditional_compilation=office_project.conditional_compilation(),
+    )
+
+
 def open_project(path: Path, info: HostInfo | None = None, *, settings: Settings) -> container:
     """`with open_project(path, settings=settings) as book:`"""
     return container(path, info or require_readable(path), settings=settings)
