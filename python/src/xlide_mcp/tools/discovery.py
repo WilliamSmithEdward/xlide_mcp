@@ -222,6 +222,146 @@ def register(server: MCPServer, settings: Settings) -> None:
         return result
 
     @server.tool(
+        name="xlide_check_file",
+        title="Check Office file integrity",
+        annotations=read_only("Check Office file integrity"),
+        description=(
+            "Checks an Office file's on-disk package and container integrity without opening it "
+            "in Office or executing VBA. Verifies ZIP payload decompression and CRCs, local "
+            "headers and data descriptors, XML without DTDs, OPC content types and internal "
+            "relationships, compound-file stream sizes and directory pointers, and supported VBA "
+            "sources and forms. Access coverage is partial and reported as incomplete rather "
+            "than certified healthy. Use this to diagnose damaged files or see whether stale ZIP "
+            "local headers can be repaired with xlide_repair_file. Use offset and next_offset to "
+            "read later issues."
+        ),
+    )
+    def check_file(
+        file_path: Annotated[str, Field(description="Absolute path to the Office file.")],
+        offset: Annotated[int, Field(default=0, ge=0, description="Issues to skip.")] = 0,
+        max_results: Annotated[
+            int, Field(default=300, ge=1, le=300, description="Most issues to return.")
+        ] = 300,
+    ) -> dict[str, Any]:
+        import pyopenvba
+
+        path = resolve_path(file_path, settings)
+        try:
+            report = pyopenvba.check_file(path)
+        except (pyopenvba.PyOpenVBAError, OSError, ValueError) as exc:
+            raise ToolError(f"Integrity check of {path.name} could not complete: {exc}.") from exc
+
+        issues = [_file_issue(issue) for issue in report.issues]
+        shown, next_offset = page(issues, "issues", offset, max_results)
+        repairable = sum(1 for issue in report.issues if issue.repairable)
+        if report.ok:
+            verdict = "clean"
+        elif report.errors:
+            verdict = "problems found"
+        else:
+            verdict = "incomplete"
+
+        result: dict[str, Any] = {
+            "path": str(path),
+            "ok": bool(report.ok),
+            "complete": bool(report.complete),
+            "checked_parts": int(report.checked_parts),
+            "error_count": len(report.errors),
+            "warning_count": len(report.warnings),
+            "repairable_count": repairable,
+            "issue_count": len(issues),
+            "issues": shown,
+            "offset": offset,
+            "next_offset": next_offset,
+            "verdict": verdict,
+        }
+        notes: list[str] = []
+        if next_offset is not None:
+            notes.append(
+                f"{len(issues)} issues in all; call again with offset={next_offset} "
+                "for the next page."
+            )
+        if repairable:
+            notes.append(
+                f"{repairable} repairable ZIP local-header issue(s) found; "
+                "xlide_repair_file can write a repaired copy to a new path."
+            )
+        if not report.complete:
+            notes.append(
+                "Coverage is incomplete for this container format; inspect the warnings "
+                "rather than treating the file as certified healthy."
+            )
+        if notes:
+            result["note"] = " ".join(notes)
+        return result
+
+    @server.tool(
+        name="xlide_repair_file",
+        title="Repair Office file ZIP headers",
+        annotations=writes(
+            "Repair Office file ZIP headers", destructive=False, idempotent=False
+        ),
+        description=(
+            "Conservatively repairs stale ZIP local-header CRC and size fields in an Office file "
+            "and writes the result to a new output path. Verifies every payload against the ZIP "
+            "central directory and runs all supported container checks before writing; all "
+            "compressed bytes, VBA code and digital signatures stay unchanged. Never overwrites "
+            "the original file or an existing output path. Refuses any damage other than stale "
+            "ZIP local headers, or any file whose check is incomplete. Does not recover corrupt "
+            "content or rebuild Access databases."
+        ),
+    )
+    def repair_file(
+        file_path: Annotated[
+            str, Field(description="Absolute path to the Office file to repair.")
+        ],
+        output_path: Annotated[
+            str, Field(description="Absolute path to write the repaired copy. Must not exist.")
+        ],
+    ) -> dict[str, Any]:
+        import pyopenvba
+
+        require_writable(settings, "xlide_repair_file")
+        path = resolve_path(file_path, settings)
+        target = resolve_path(output_path, settings, must_exist=False)
+        if target.exists():
+            raise ToolError(
+                f"{target} already exists. xlide_repair_file never overwrites an existing file; "
+                "pick a new output_path."
+            )
+        if not target.parent.is_dir():
+            raise ToolError(f"The output folder does not exist: {target.parent}.")
+
+        try:
+            repaired = pyopenvba.repair_file(path, output=target)
+        except pyopenvba.FileRepairError as exc:
+            report = getattr(exc, "report", None)
+            detail = ""
+            if report is not None and getattr(report, "issues", None):
+                codes = ", ".join(dict.fromkeys(issue.code for issue in report.issues[:5]))
+                detail = f" Issues reported: {codes}."
+            raise ToolError(
+                f"Cannot repair {path.name}: {exc}.{detail} "
+                "Call xlide_check_file for the full integrity report."
+            ) from exc
+        except (pyopenvba.PyOpenVBAError, OSError, ValueError) as exc:
+            raise ToolError(f"Repair of {path.name} failed: {exc}.") from exc
+
+        changes = [_file_issue(change) for change in repaired.changes]
+        result: dict[str, Any] = {
+            "path": str(path),
+            "output_path": str(repaired.output),
+            "repaired": bool(changes),
+            "change_count": len(changes),
+            "changes": changes,
+            "before": _check_summary(repaired.before),
+            "after": _check_summary(repaired.after),
+        }
+        if not changes:
+            result["note"] = "The file was already healthy and was copied unchanged."
+        return result
+
+    @server.tool(
         name="xlide_create_project",
         title="Create Office file or VBA project",
         annotations=writes(
@@ -384,6 +524,26 @@ def _add_project(path: Path, *, settings: Settings) -> dict[str, Any]:
     if notice:
         result["xlide_vscode"] = notice
     return result
+
+
+def _file_issue(issue: Any) -> dict[str, Any]:
+    return {
+        "code": str(issue.code),
+        "severity": str(issue.severity),
+        "location": str(issue.location),
+        "message": str(issue.message),
+        "repairable": bool(issue.repairable),
+    }
+
+
+def _check_summary(report: Any) -> dict[str, Any]:
+    return {
+        "ok": bool(report.ok),
+        "complete": bool(report.complete),
+        "checked_parts": int(report.checked_parts),
+        "error_count": len(report.errors),
+        "warning_count": len(report.warnings),
+    }
 
 
 def _version() -> str:

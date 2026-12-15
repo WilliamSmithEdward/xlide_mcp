@@ -1,5 +1,5 @@
 {
-  "conformance_version": "1.2.4",
+  "conformance_version": "1.3.0",
   "reference_implementation": "python",
   "note": "Behaviour every implementation in this repository owes. The Python suite runs this file, so a case that is wrong fails there before a port ever sees it.",
   "requires": {
@@ -230,7 +230,7 @@
       }
     }
   },
-  "case_count": 143,
+  "case_count": 146,
   "cases": [
     {
       "id": "project-info.reports-the-write-guards",
@@ -323,6 +323,83 @@
           "equals": "clean"
         }
       ]
+    },
+    {
+      "id": "check-file.reports-clean-container",
+      "why": "Container integrity checking verifies ZIP payloads, XML, relationships and VBA without opening Office; a healthy workbook reports ok, complete and clean.",
+      "requires": "files",
+      "steps": [
+        {
+          "tool": "xlide_check_file",
+          "arguments": {
+            "file_path": "${fixture}"
+          }
+        }
+      ],
+      "fixture": "workbook",
+      "expect": [
+        {
+          "path": "ok",
+          "equals": true
+        },
+        {
+          "path": "complete",
+          "equals": true
+        },
+        {
+          "path": "error_count",
+          "equals": 0
+        },
+        {
+          "path": "verdict",
+          "equals": "clean"
+        }
+      ]
+    },
+    {
+      "id": "repair-file.copies-healthy-file-to-new-path",
+      "why": "Repairing a healthy file writes an unchanged copy to a new output path and reports zero changes.",
+      "requires": "files",
+      "steps": [
+        {
+          "tool": "xlide_repair_file",
+          "arguments": {
+            "file_path": "${fixture}",
+            "output_path": "${folder:repaired-copy}"
+          }
+        }
+      ],
+      "fixture": "workbook",
+      "expect": [
+        {
+          "path": "repaired",
+          "equals": false
+        },
+        {
+          "path": "change_count",
+          "equals": 0
+        },
+        {
+          "path": "after.ok",
+          "equals": true
+        }
+      ]
+    },
+    {
+      "id": "repair-file.refuses-existing-output",
+      "why": "Repair never overwrites the original file or any existing output file.",
+      "requires": "files",
+      "steps": [
+        {
+          "tool": "xlide_repair_file",
+          "arguments": {
+            "file_path": "${fixture}",
+            "output_path": "${fixture}"
+          },
+          "error_contains": "already exists"
+        }
+      ],
+      "fixture": "workbook"
     },
     {
       "id": "page-setup.reports-print-settings",

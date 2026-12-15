@@ -113,7 +113,7 @@ neither can still run this:
 The `live` extra is safe to ask for on every platform: what it pulls in is marked
 `sys_platform == 'win32'`, so off Windows it resolves to nothing and the same
 configuration works everywhere. Drop the `--from` pair for the file layer alone.
-uvx takes the newest published version unless you pin it, as `xlide-mcp@1.2.4`.
+uvx takes the newest published version unless you pin it, as `xlide-mcp@1.3.0`.
 
 There is a `Dockerfile` for the file layer, which is the part that needs no
 Office installation. Mount the folder holding the files at `/workspace`, because
@@ -141,7 +141,7 @@ Office installation; binary Excel grids use Excel on Windows.
 
 | | |
 |---|---|
-| Discover | `xlide_list_projects`, `xlide_project_info`, `xlide_validate_project`, `xlide_create_project`, `xlide_doctor` |
+| Discover | `xlide_list_projects`, `xlide_project_info`, `xlide_validate_project`, `xlide_check_file`, `xlide_repair_file`, `xlide_create_project`, `xlide_doctor` |
 | Modules | `xlide_list_modules`, `xlide_read_module`, `xlide_write_module`, `xlide_edit_module`, `xlide_rename_module`, `xlide_delete_module`, `xlide_list_procedures`, `xlide_search_modules` |
 | Analysis | `xlide_analyze`, `xlide_analyze_source`, `xlide_rules` |
 | Forms | `xlide_list_forms`, `xlide_read_form`, `xlide_manage_form`, `xlide_edit_form` |
@@ -176,6 +176,10 @@ Form reads distinguish missing properties or sections from a read failure, and
 an unreadable Access report collection fails instead of appearing empty.
 Procedure lists also return `next_offset` for long modules.
 Structural validation problems can be read with `offset` and `next_offset`.
+`xlide_check_file` verifies on-disk ZIP, XML, OPC, CFB and VBA container integrity
+without opening Office; `xlide_repair_file` conservatively repairs stale ZIP
+local-header CRC and size fields into a new output path without overwriting any
+existing file.
 Access catalog lists return a `next_offsets` entry for each included collection.
 Long saved query SQL is previewed in the catalog; `xlide_read_access_query`
 returns the full text in character pages with a content token.
@@ -349,7 +353,7 @@ workflow updates for review.
 |---|---|
 | [pyOpenVBA](https://github.com/WilliamSmithEdward/pyOpenVBA) | Reads and writes VBA, UserForms and Power Query inside Office files, in pure Python. |
 | [pyOfficeEditor](https://github.com/WilliamSmithEdward/pyOfficeEditor) | The document surface: cells, formulas, formatting, tables, validation, rows and columns. |
-| [pyVBAanalysis](https://github.com/WilliamSmithEdward/pyVBAanalysis) | The static analyzer: 165 diagnostics, measured against each host's object model. |
+| [pyVBAanalysis](https://github.com/WilliamSmithEdward/pyVBAanalysis) | The static analyzer: 229 rules (232 diagnostic codes), measured against each host's object model. |
 | [pyVBAharness](https://github.com/WilliamSmithEdward/pyVBAharness) | Runs VBA in desktop Office under a supervisor that enforces a deadline. |
 | [XLIDE for VS Code](https://github.com/WilliamSmithEdward/xlide_vscode) | Where the tool surface, the content-token guard and the agent instructions come from. |
 | [xlide for the VBE](https://github.com/WilliamSmithEdward/xlide_vbide) | The live editor session the `xlide_live_*` tools talk to. |

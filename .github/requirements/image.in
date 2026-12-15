@@ -7,6 +7,6 @@
 mcp==2.3.0
 pyopenvba==6.6.1
 pyofficeeditor==0.4.1
-pyvbaanalysis==3.0.5
+pyvbaanalysis==3.1.0
 setuptools==84.2.1
 wheel==0.48.0

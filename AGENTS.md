@@ -29,7 +29,7 @@ libraries that hold the measured knowledge of the Office file formats:
 |---|---|
 | [pyOpenVBA](https://github.com/WilliamSmithEdward/pyOpenVBA) | How to read and write VBA, UserForm designs and Power Query inside the containers. |
 | [pyOfficeEditor](https://github.com/WilliamSmithEdward/pyOfficeEditor) | The document surface: cells, formulas, formatting, tables, validation, rows and columns. |
-| [pyVBAanalysis](https://github.com/WilliamSmithEdward/pyVBAanalysis) | 165 diagnostics, each measured against its host's object model. |
+| [pyVBAanalysis](https://github.com/WilliamSmithEdward/pyVBAanalysis) | 229 rules (232 diagnostic codes), each measured against its host's object model. |
 | [pyVBAharness](https://github.com/WilliamSmithEdward/pyVBAharness) | How to run VBA in desktop Office without wedging on a dialog. |
 
 The split between the first two is the file itself: pyOpenVBA edits the VBA
@@ -105,7 +105,7 @@ office_apps.py    a file in the user's own Office application, from a worker pro
 xlide_vscode.py   telling a running XLIDE for VS Code what a tool changed
 errors.py         the one error type, and the helpers that build its message
 tools/
-  discovery.py    list, summarize, validate, create, doctor
+  discovery.py    list, summarize, validate, check, repair, create, doctor
   modules.py      read, write, rename, delete, search, list procedures
   analysis.py     the build gate, and the rule catalogue
   catalog.py      project references, and an Access database's tables
@@ -181,7 +181,7 @@ Rules the surface holds to, each of which has a conformance case behind it:
   cached value off as fresh. An implementation that reported a computed value it
   did not compute would be lying to the user through the agent.
 
-A refusal is as much of the contract as a success: 31 of the 143 conformance cases
+A refusal is as much of the contract as a success: 32 of the 146 conformance cases
 assert a failure message. An error message is the whole of what the calling agent
 has to work with, so each one names what was refused and what to do instead.
 
