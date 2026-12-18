@@ -10,7 +10,7 @@ pytest==9.2.0
 pytest-timeout==2.4.0
 ruff==0.17.7
 mcp==2.3.0
-pyopenvba==6.6.2
+pyopenvba==6.6.3
 pyofficeeditor==0.4.1
 pyvbaanalysis==3.1.0
 setuptools==84.2.1
