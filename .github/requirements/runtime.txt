@@ -412,9 +412,9 @@ pyofficeeditor==0.4.1 \
     --hash=sha256:4da1fcb95fb2ec8e3b110e56e622654badfaffc00a6b00c106af76ba14792784 \
     --hash=sha256:aa74508311ed2c0749a23cbbe9b7e7129fdc618572070773642e39fd115a7800
     # via -r runtime.in
-pyopenvba==6.6.2 \
-    --hash=sha256:61e9b16414b404bff6232ef1757bd72957fdd1ca41c08a7ce174ec49058cbd44 \
-    --hash=sha256:8c398c832ed4578cc20bf6f5b7caffd9247706bde550558ce845e3200d102b9a
+pyopenvba==6.6.3 \
+    --hash=sha256:191a63384ccdc09ba9969dec479f5f669069d9bc1c0d03b9f7a1d3bc12b570d2 \
+    --hash=sha256:4747c87ef7112413bf77a5ad17d8b5f4dbee10114c6e9e982fbf9e77e0835603
     # via
     #   -r runtime.in
     #   pyvbaanalysis
