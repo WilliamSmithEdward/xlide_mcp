@@ -5,7 +5,7 @@
 #   uv pip compile fuzz.in --universal --generate-hashes --python-version 3.12 -o fuzz.txt
 # Dependabot proposes each new release.
 atheris==3.1.0
-mcp==2.4.0
+mcp==2.4.1
 pyopenvba==6.6.3
 pyofficeeditor==0.4.1
 pyvbaanalysis==3.1.0
