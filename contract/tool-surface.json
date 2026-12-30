@@ -1,6 +1,6 @@
 {
   "contract_version": "1.3.0",
-  "digest": "sha256:156ff80f436aa102dce1286a8ad7e333d4c9bad5163ed9c5c32eabdfbec0de58",
+  "digest": "sha256:d012acf40253ddb5cdac8a348242b887dfa725b3736d398365dd65fb6c118f45",
   "generated_with": {
     "upstream": {
       "pyOfficeEditor": "0.4.1",
@@ -672,7 +672,6 @@
               "end_line",
               "replacement"
             ],
-            "title": "ModuleEdit",
             "type": "object"
           }
         },
@@ -3004,7 +3003,6 @@
             "required": [
               "column"
             ],
-            "title": "SortColumn",
             "type": "object"
           }
         },
