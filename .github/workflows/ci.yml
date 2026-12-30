@@ -23,7 +23,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-24.04, windows-2025, macos-15]
-        python: ["3.10", "3.13"]
+        python: ["3.11", "3.13"]
     defaults:
       run:
         working-directory: python
