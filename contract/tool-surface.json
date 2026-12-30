@@ -1,10 +1,10 @@
 {
   "contract_version": "1.3.0",
-  "digest": "sha256:3dbde37244cb8d54cc26026c20778450603f25b17953dceaf74f8c0228ed83fc",
+  "digest": "sha256:156ff80f436aa102dce1286a8ad7e333d4c9bad5163ed9c5c32eabdfbec0de58",
   "generated_with": {
     "upstream": {
       "pyOfficeEditor": "0.4.1",
-      "pyOpenVBA": "6.6.1",
+      "pyOpenVBA": "6.6.3",
       "pyvbaanalysis": "3.1.0",
       "pyvbaharness": "1.1.6"
     }
@@ -27,19 +27,16 @@
         "properties": {
           "file_path": {
             "description": "Absolute path to the Access database.",
-            "title": "File Path",
             "type": "string"
           },
           "include": {
             "default": "all",
             "description": "'tables', 'queries', 'relationships' or 'all'.",
-            "title": "Include",
             "type": "string"
           },
           "include_system": {
             "default": false,
             "description": "Include the MSys tables and relationships Access keeps its own objects in. Off by default: every database has them, and listing them buries the few that are about the user's data.",
-            "title": "Include System",
             "type": "boolean"
           },
           "max_results": {
@@ -47,21 +44,18 @@
             "description": "Most items per list.",
             "maximum": 500,
             "minimum": 1,
-            "title": "Max Results",
             "type": "integer"
           },
           "offset": {
             "default": 0,
             "description": "Items to skip in each list.",
             "minimum": 0,
-            "title": "Offset",
             "type": "integer"
           }
         },
         "required": [
           "file_path"
         ],
-        "title": "access_catalogArguments",
         "type": "object"
       },
       "name": "xlide_access_catalog",
@@ -79,72 +73,60 @@
           "cell": {
             "default": "",
             "description": "The chart's top-left cell, such as H2.",
-            "title": "Cell",
             "type": "string"
           },
           "chart_name": {
             "default": "",
             "description": "Its name. Empty gives Chart 1, Chart 2 and so on.",
-            "title": "Chart Name",
             "type": "string"
           },
           "chart_type": {
             "default": "column",
             "description": "column, bar, line, lineMarkers, pie, doughnut, scatter or area.",
-            "title": "Chart Type",
             "type": "string"
           },
           "data_range": {
             "description": "The block to chart, header row and category column included.",
-            "title": "Data Range",
             "type": "string"
           },
           "file_path": {
             "description": "Absolute path to the Excel file.",
-            "title": "File Path",
             "type": "string"
           },
           "height": {
             "default": 0.0,
             "description": "Points. 0 gives Excel's 216.",
             "minimum": 0,
-            "title": "Height",
             "type": "number"
           },
           "left": {
             "default": -1.0,
             "description": "Without cell: points from the left.",
-            "title": "Left",
             "type": "number"
           },
           "series_in": {
             "default": "",
             "description": "'columns' or 'rows' to say which way the series run. Empty decides.",
-            "title": "Series In",
             "type": "string"
           },
           "sheet": {
             "description": "Worksheet the chart goes on.",
-            "title": "Sheet",
             "type": "string"
           },
           "title": {
             "default": "",
             "description": "The title. Empty keeps Excel's automatic one.",
-            "title": "Title",
             "type": "string"
           },
           "top": {
             "default": -1.0,
             "description": "Without cell: points from the top.",
-            "title": "Top",
             "type": "number"
           },
           "width": {
             "default": 0.0,
             "description": "Points. 0 gives Excel's 360.",
             "minimum": 0,
-            "title": "Width",
             "type": "number"
           }
         },
@@ -153,7 +135,6 @@
           "sheet",
           "data_range"
         ],
-        "title": "add_chartArguments",
         "type": "object"
       },
       "name": "xlide_add_chart",
@@ -170,7 +151,6 @@
         "properties": {
           "file_path": {
             "description": "Absolute path to the Office file.",
-            "title": "File Path",
             "type": "string"
           },
           "max_results": {
@@ -178,33 +158,28 @@
             "description": "Return at most this many findings.",
             "maximum": 300,
             "minimum": 1,
-            "title": "Max Results",
             "type": "integer"
           },
           "min_severity": {
             "default": "information",
             "description": "Lowest severity to report: 'error', 'warning' or 'information'.",
-            "title": "Min Severity",
             "type": "string"
           },
           "module_name": {
             "default": "",
             "description": "Report only this module's problems. The whole project is still analyzed, so cross-module references still resolve.",
-            "title": "Module Name",
             "type": "string"
           },
           "offset": {
             "default": 0,
             "description": "Skip this many matching findings.",
             "minimum": 0,
-            "title": "Offset",
             "type": "integer"
           }
         },
         "required": [
           "file_path"
         ],
-        "title": "analyzeArguments",
         "type": "object"
       },
       "name": "xlide_analyze",
@@ -222,19 +197,16 @@
           "file_path": {
             "default": "",
             "description": "An existing Office file this module belongs to. Its other modules are read as context, so calls into them resolve; only this source is analyzed. Overrides host.",
-            "title": "File Path",
             "type": "string"
           },
           "host": {
             "default": "",
             "description": "'excel', 'word', 'powerpoint' or 'access'. Empty checks the language alone, with no host object model.",
-            "title": "Host",
             "type": "string"
           },
           "kind": {
             "default": "standard",
             "description": "'standard', 'class', 'document' or 'userform'.",
-            "title": "Kind",
             "type": "string"
           },
           "max_results": {
@@ -242,32 +214,27 @@
             "description": "Return at most this many findings.",
             "maximum": 300,
             "minimum": 1,
-            "title": "Max Results",
             "type": "integer"
           },
           "module_name": {
             "default": "Module1",
             "description": "Name to report problems against.",
-            "title": "Module Name",
             "type": "string"
           },
           "offset": {
             "default": 0,
             "description": "Skip this many findings.",
             "minimum": 0,
-            "title": "Offset",
             "type": "integer"
           },
           "source": {
             "description": "The VBA source to check.",
-            "title": "Source",
             "type": "string"
           }
         },
         "required": [
           "source"
         ],
-        "title": "analyze_sourceArguments",
         "type": "object"
       },
       "name": "xlide_analyze_source",
@@ -284,13 +251,11 @@
         "properties": {
           "file_path": {
             "description": "Absolute path to the Excel file.",
-            "title": "File Path",
             "type": "string"
           },
           "include_ignored": {
             "default": false,
             "description": "Include findings Excel was told to ignore.",
-            "title": "Include Ignored",
             "type": "boolean"
           },
           "max_results": {
@@ -298,14 +263,12 @@
             "description": "Most findings to return.",
             "maximum": 300,
             "minimum": 1,
-            "title": "Max Results",
             "type": "integer"
           },
           "offset": {
             "default": 0,
             "description": "Findings to skip.",
             "minimum": 0,
-            "title": "Offset",
             "type": "integer"
           },
           "rules": {
@@ -321,12 +284,10 @@
               }
             ],
             "default": null,
-            "description": "Excel error-rule names; omit for its enabled rules.",
-            "title": "Rules"
+            "description": "Excel error-rule names; omit for its enabled rules."
           },
           "sheet": {
             "description": "Worksheet name, matched without case.",
-            "title": "Sheet",
             "type": "string"
           }
         },
@@ -334,7 +295,6 @@
           "file_path",
           "sheet"
         ],
-        "title": "check_cellsArguments",
         "type": "object"
       },
       "name": "xlide_check_cells",
@@ -351,7 +311,6 @@
         "properties": {
           "file_path": {
             "description": "Absolute path to the Office file.",
-            "title": "File Path",
             "type": "string"
           },
           "max_results": {
@@ -359,21 +318,18 @@
             "description": "Most issues to return.",
             "maximum": 300,
             "minimum": 1,
-            "title": "Max Results",
             "type": "integer"
           },
           "offset": {
             "default": 0,
             "description": "Issues to skip.",
             "minimum": 0,
-            "title": "Offset",
             "type": "integer"
           }
         },
         "required": [
           "file_path"
         ],
-        "title": "check_fileArguments",
         "type": "object"
       },
       "name": "xlide_check_file",
@@ -391,31 +347,26 @@
           "discard_changes": {
             "default": false,
             "description": "Close without saving, losing unsaved changes. Ask the user first.",
-            "title": "Discard Changes",
             "type": "boolean"
           },
           "end_process": {
             "default": false,
             "description": "If the application does not answer, or the file stays locked, end the process holding it. Loses unsaved work in every document open in it. Ask the user first.",
-            "title": "End Process",
             "type": "boolean"
           },
           "file_path": {
             "description": "Absolute path to the Office file.",
-            "title": "File Path",
             "type": "string"
           },
           "save_changes": {
             "default": false,
             "description": "Save unsaved changes before closing. Not for a read-only copy.",
-            "title": "Save Changes",
             "type": "boolean"
           }
         },
         "required": [
           "file_path"
         ],
-        "title": "close_in_appArguments",
         "type": "object"
       },
       "name": "xlide_close_in_app",
@@ -432,21 +383,18 @@
         "properties": {
           "file_path": {
             "description": "Absolute path to the Office file.",
-            "title": "File Path",
             "type": "string"
           },
           "timeout": {
             "default": 0,
             "description": "Seconds to wait for the verdict.",
             "minimum": 0,
-            "title": "Timeout",
             "type": "number"
           }
         },
         "required": [
           "file_path"
         ],
-        "title": "compile_checkArguments",
         "type": "object"
       },
       "name": "xlide_compile_check",
@@ -464,57 +412,47 @@
           "allow_overwrite": {
             "default": false,
             "description": "Required: the paste may replace data. Set after user agreement.",
-            "title": "Allow Overwrite",
             "type": "boolean"
           },
           "destination": {
             "description": "Destination cell or repeatable block.",
-            "title": "Destination",
             "type": "string"
           },
           "destination_sheet": {
             "default": "",
             "description": "Destination sheet; empty means the source sheet.",
-            "title": "Destination Sheet",
             "type": "string"
           },
           "file_path": {
             "description": "Absolute path to the Excel file.",
-            "title": "File Path",
             "type": "string"
           },
           "operation": {
             "default": "",
             "description": "add, subtract, multiply or divide; empty replaces.",
-            "title": "Operation",
             "type": "string"
           },
           "paste": {
             "default": "all",
             "description": "all, values, formulas, formats, comments, validation, link, or another Excel Paste Special kind.",
-            "title": "Paste",
             "type": "string"
           },
           "sheet": {
             "description": "Source worksheet name.",
-            "title": "Sheet",
             "type": "string"
           },
           "skip_blanks": {
             "default": false,
             "description": "Leave destination cells unchanged for blank source cells.",
-            "title": "Skip Blanks",
             "type": "boolean"
           },
           "source_range": {
             "description": "Source range such as A1:D20.",
-            "title": "Source Range",
             "type": "string"
           },
           "transpose": {
             "default": false,
             "description": "Turn source rows into destination columns.",
-            "title": "Transpose",
             "type": "boolean"
           }
         },
@@ -524,7 +462,6 @@
           "source_range",
           "destination"
         ],
-        "title": "copy_cellsArguments",
         "type": "object"
       },
       "name": "xlide_copy_cells",
@@ -541,14 +478,12 @@
         "properties": {
           "file_path": {
             "description": "Absolute path to create, whose extension picks the format, or an existing .docm or .accdb with no VBA project.",
-            "title": "File Path",
             "type": "string"
           }
         },
         "required": [
           "file_path"
         ],
-        "title": "create_projectArguments",
         "type": "object"
       },
       "name": "xlide_create_project",
@@ -566,29 +501,24 @@
           "allow_invalidate_signature": {
             "default": false,
             "description": "Permit saving a change that removes the VBA project's digital signature, where applicable. Set true only after the user agrees.",
-            "title": "Allow Invalidate Signature",
             "type": "boolean"
           },
           "allow_protected": {
             "default": false,
             "description": "Permit saving a password-protected VBA project. Set true only after the user agrees.",
-            "title": "Allow Protected",
             "type": "boolean"
           },
           "expected_content_token": {
             "default": "",
             "description": "The content_token from your read, so a module that changed since is not deleted on the strength of a stale look at it.",
-            "title": "Expected Content Token",
             "type": "string"
           },
           "file_path": {
             "description": "Absolute path to the Office file.",
-            "title": "File Path",
             "type": "string"
           },
           "module_name": {
             "description": "Module to delete.",
-            "title": "Module Name",
             "type": "string"
           }
         },
@@ -596,7 +526,6 @@
           "file_path",
           "module_name"
         ],
-        "title": "delete_moduleArguments",
         "type": "object"
       },
       "name": "xlide_delete_module",
@@ -611,7 +540,6 @@
       "description": "Reports what this server can reach: its workspace roots, whether it is read-only, which optional layers are installed, and, on Windows, which Office applications are available to run macros and tests. Call it when a tool reports something missing, or before promising the user a test run.",
       "input_schema": {
         "properties": {},
-        "title": "doctorArguments",
         "type": "object"
       },
       "name": "xlide_doctor",
@@ -628,93 +556,77 @@
         "properties": {
           "action": {
             "description": "'add_control', 'remove_control' or 'set_property'.",
-            "title": "Action",
             "type": "string"
           },
           "allow_invalidate_signature": {
             "default": false,
             "description": "Permit saving a change that removes the VBA project's digital signature, where applicable. Set true only after the user agrees.",
-            "title": "Allow Invalidate Signature",
             "type": "boolean"
           },
           "allow_protected": {
             "default": false,
             "description": "Permit saving a password-protected VBA project. Set true only after the user agrees.",
-            "title": "Allow Protected",
             "type": "boolean"
           },
           "caption": {
             "default": "",
             "description": "For add_control on an Access design: the control's caption.",
-            "title": "Caption",
             "type": "string"
           },
           "container": {
             "default": "",
             "description": "For add_control: the Frame or page to put it in.",
-            "title": "Container",
             "type": "string"
           },
           "control_name": {
             "description": "The control to add, remove or change.",
-            "title": "Control Name",
             "type": "string"
           },
           "control_type": {
             "default": "",
             "description": "For add_control: Label, TextBox, CommandButton, CheckBox, OptionButton, ComboBox, ListBox, Frame, MultiPage, Image, SpinButton and the rest.",
-            "title": "Control Type",
             "type": "string"
           },
           "file_path": {
             "description": "Absolute path to the Office file.",
-            "title": "File Path",
             "type": "string"
           },
           "form_name": {
             "description": "Form to change.",
-            "title": "Form Name",
             "type": "string"
           },
           "height": {
             "default": 0.0,
             "description": "0 uses the type's default.",
-            "title": "Height",
             "type": "number"
           },
           "left": {
             "default": 6.0,
             "description": "For add_control.",
-            "title": "Left",
             "type": "number"
           },
           "property_name": {
             "default": "",
             "description": "For set_property: the property to set.",
-            "title": "Property Name",
             "type": "string"
           },
           "property_value": {
             "default": null,
-            "description": "For set_property. null clears it to the default.",
-            "title": "Property Value"
+            "description": "For set_property. null clears it to the default."
           },
           "section": {
             "default": "",
             "description": "For add_control on an Access design: the band to put it in, such as Detail, PageHeaderSection or PageFooterSection. xlide_list_forms names the ones a design has. Ignored for a UserForm, which has no bands.",
-            "title": "Section",
             "type": "string"
           },
           "top": {
             "default": 6.0,
             "description": "For add_control.",
-            "title": "Top",
             "type": "number"
           },
           "width": {
             "default": 0.0,
             "description": "0 uses the type's default.",
-            "title": "Width",
             "type": "number"
           }
         },
@@ -724,7 +636,6 @@
           "action",
           "control_name"
         ],
-        "title": "edit_formArguments",
         "type": "object"
       },
       "name": "xlide_edit_form",
@@ -744,18 +655,15 @@
               "end_line": {
                 "description": "Last original line, inclusive. Use start_line - 1 to insert.",
                 "minimum": 0,
-                "title": "End Line",
                 "type": "integer"
               },
               "replacement": {
                 "description": "Complete replacement text for these lines.",
-                "title": "Replacement",
                 "type": "string"
               },
               "start_line": {
                 "description": "First original line to replace, 1-based.",
                 "minimum": 1,
-                "title": "Start Line",
                 "type": "integer"
               }
             },
@@ -772,13 +680,11 @@
           "allow_invalidate_signature": {
             "default": false,
             "description": "Permit saving a change that removes the VBA project's digital signature, where applicable. Set true only after the user agrees.",
-            "title": "Allow Invalidate Signature",
             "type": "boolean"
           },
           "allow_protected": {
             "default": false,
             "description": "Permit saving a password-protected VBA project. Set true only after the user agrees.",
-            "title": "Allow Protected",
             "type": "boolean"
           },
           "edits": {
@@ -786,28 +692,23 @@
             "items": {
               "$ref": "#/$defs/ModuleEdit"
             },
-            "title": "Edits",
             "type": "array"
           },
           "expected_content_token": {
             "description": "Content token from the last read; required.",
-            "title": "Expected Content Token",
             "type": "string"
           },
           "file_path": {
             "description": "Absolute path to the Office file.",
-            "title": "File Path",
             "type": "string"
           },
           "module_name": {
             "description": "Existing module to edit.",
-            "title": "Module Name",
             "type": "string"
           },
           "preview_only": {
             "default": false,
             "description": "Show the proposed diff without saving.",
-            "title": "Preview Only",
             "type": "boolean"
           }
         },
@@ -817,7 +718,6 @@
           "edits",
           "expected_content_token"
         ],
-        "title": "edit_moduleArguments",
         "type": "object"
       },
       "name": "xlide_edit_module",
@@ -835,22 +735,18 @@
           "at": {
             "default": "A1",
             "description": "The cell it is imagined in, which relative references count from.",
-            "title": "At",
             "type": "string"
           },
           "file_path": {
             "description": "Absolute path to the Excel file.",
-            "title": "File Path",
             "type": "string"
           },
           "formula": {
             "description": "The formula, with or without its '='.",
-            "title": "Formula",
             "type": "string"
           },
           "sheet": {
             "description": "Worksheet the formula is evaluated on.",
-            "title": "Sheet",
             "type": "string"
           }
         },
@@ -859,7 +755,6 @@
           "sheet",
           "formula"
         ],
-        "title": "evaluate_formulaArguments",
         "type": "object"
       },
       "name": "xlide_evaluate_formula",
@@ -877,31 +772,26 @@
           "apply": {
             "default": false,
             "description": "Write the files. False previews the plan.",
-            "title": "Apply",
             "type": "boolean"
           },
           "delete_stale": {
             "default": false,
             "description": "Delete .bas and .cls files in the folder that match no module. Ask the user first.",
-            "title": "Delete Stale",
             "type": "boolean"
           },
           "export_folder": {
             "default": "",
             "description": "Folder to write into. Empty uses a folder named after the file, beside it.",
-            "title": "Export Folder",
             "type": "string"
           },
           "file_path": {
             "description": "Absolute path to the Office file.",
-            "title": "File Path",
             "type": "string"
           }
         },
         "required": [
           "file_path"
         ],
-        "title": "export_modulesArguments",
         "type": "object"
       },
       "name": "xlide_export_modules",
@@ -919,7 +809,6 @@
           "allow_overwrite": {
             "default": false,
             "description": "For merge: allow clearing values or formulas in cells other than the top-left cell. Ask the user first.",
-            "title": "Allow Overwrite",
             "type": "boolean"
           },
           "bold": {
@@ -932,60 +821,50 @@
               }
             ],
             "default": null,
-            "description": "Bold on or off.",
-            "title": "Bold"
+            "description": "Bold on or off."
           },
           "border_color": {
             "default": "",
             "description": "Border colour as hex. Defaults to automatic.",
-            "title": "Border Color",
             "type": "string"
           },
           "border_style": {
             "default": "",
             "description": "Border on all four sides: thin, medium, thick, double, dotted, dashed, hair, or none to remove.",
-            "title": "Border Style",
             "type": "string"
           },
           "cell_range": {
             "description": "A1-style range, such as A1:D1, or a single cell.",
-            "title": "Cell Range",
             "type": "string"
           },
           "file_path": {
             "description": "Absolute path to the Excel file.",
-            "title": "File Path",
             "type": "string"
           },
           "fill_color": {
             "default": "",
             "description": "Solid background colour as hex. 'none' clears the fill back to no fill.",
-            "title": "Fill Color",
             "type": "string"
           },
           "font_color": {
             "default": "",
             "description": "Text colour as hex, such as 'FF0000'.",
-            "title": "Font Color",
             "type": "string"
           },
           "font_name": {
             "default": "",
             "description": "Typeface, such as 'Calibri'.",
-            "title": "Font Name",
             "type": "string"
           },
           "font_size": {
             "default": 0,
             "description": "Points. 0 leaves it alone.",
             "minimum": 0,
-            "title": "Font Size",
             "type": "number"
           },
           "horizontal": {
             "default": "",
             "description": "left, center, right, fill, justify or general.",
-            "title": "Horizontal",
             "type": "string"
           },
           "italic": {
@@ -998,24 +877,20 @@
               }
             ],
             "default": null,
-            "description": "Italic on or off.",
-            "title": "Italic"
+            "description": "Italic on or off."
           },
           "merge": {
             "default": "",
             "description": "'merge' joins the range into one cell, keeping only the top-left value. 'unmerge' splits it back. Empty leaves merging alone.",
-            "title": "Merge",
             "type": "string"
           },
           "number_format": {
             "default": "",
             "description": "Excel format code, such as '#,##0.00', '0%' or 'yyyy-mm-dd'.",
-            "title": "Number Format",
             "type": "string"
           },
           "sheet": {
             "description": "Worksheet name, matched without case.",
-            "title": "Sheet",
             "type": "string"
           },
           "strike": {
@@ -1028,13 +903,11 @@
               }
             ],
             "default": null,
-            "description": "Strikethrough on or off.",
-            "title": "Strike"
+            "description": "Strikethrough on or off."
           },
           "style": {
             "default": "",
             "description": "A named cell style, applied first: one of Excel's own, such as Good, Bad, Neutral, Title, Heading 1, Total, Input, Output, Note or 20% - Accent1, or one the workbook defines. It sets only the parts the style includes.",
-            "title": "Style",
             "type": "string"
           },
           "underline": {
@@ -1047,13 +920,11 @@
               }
             ],
             "default": null,
-            "description": "Single underline on or off.",
-            "title": "Underline"
+            "description": "Single underline on or off."
           },
           "vertical": {
             "default": "",
             "description": "top, center, bottom, justify or distributed.",
-            "title": "Vertical",
             "type": "string"
           },
           "wrap_text": {
@@ -1066,8 +937,7 @@
               }
             ],
             "default": null,
-            "description": "Wrap text in the cell.",
-            "title": "Wrap Text"
+            "description": "Wrap text in the cell."
           }
         },
         "required": [
@@ -1075,7 +945,6 @@
           "sheet",
           "cell_range"
         ],
-        "title": "format_cellsArguments",
         "type": "object"
       },
       "name": "xlide_format_cells",
@@ -1092,32 +961,27 @@
         "properties": {
           "file_path": {
             "description": "Absolute path to the Office file.",
-            "title": "File Path",
             "type": "string"
           },
           "include_diff": {
             "default": true,
             "description": "Include the unified diff. Off gives just what changed and by how much.",
-            "title": "Include Diff",
             "type": "boolean"
           },
           "revision": {
             "default": "HEAD",
             "description": "Any revision git understands: HEAD, a branch, a tag, a SHA.",
-            "title": "Revision",
             "type": "string"
           },
           "section": {
             "default": "",
             "description": "Only this one, named as a module or a query is named. Empty reports every one.",
-            "title": "Section",
             "type": "string"
           }
         },
         "required": [
           "file_path"
         ],
-        "title": "git_changesArguments",
         "type": "object"
       },
       "name": "xlide_git_changes",
@@ -1135,29 +999,24 @@
           "allow_invalidate_signature": {
             "default": false,
             "description": "Permit saving a change that removes the VBA project's digital signature, where applicable. Set true only after the user agrees.",
-            "title": "Allow Invalidate Signature",
             "type": "boolean"
           },
           "allow_protected": {
             "default": false,
             "description": "Permit saving a password-protected VBA project. Set true only after the user agrees.",
-            "title": "Allow Protected",
             "type": "boolean"
           },
           "apply": {
             "default": false,
             "description": "Write the modules. False previews the plan.",
-            "title": "Apply",
             "type": "boolean"
           },
           "file_path": {
             "description": "Absolute path to the Office file.",
-            "title": "File Path",
             "type": "string"
           },
           "source_folder": {
             "description": "Folder holding the .bas/.cls files.",
-            "title": "Source Folder",
             "type": "string"
           }
         },
@@ -1165,7 +1024,6 @@
           "file_path",
           "source_folder"
         ],
-        "title": "import_modulesArguments",
         "type": "object"
       },
       "name": "xlide_import_modules",
@@ -1182,14 +1040,12 @@
         "properties": {
           "file_path": {
             "description": "Absolute path to the Office file.",
-            "title": "File Path",
             "type": "string"
           }
         },
         "required": [
           "file_path"
         ],
-        "title": "is_openArguments",
         "type": "object"
       },
       "name": "xlide_is_open",
@@ -1206,7 +1062,6 @@
         "properties": {
           "file_path": {
             "description": "Absolute path to the Office file.",
-            "title": "File Path",
             "type": "string"
           },
           "max_results": {
@@ -1214,21 +1069,18 @@
             "description": "Return at most this many forms.",
             "maximum": 300,
             "minimum": 1,
-            "title": "Max Results",
             "type": "integer"
           },
           "offset": {
             "default": 0,
             "description": "Skip this many forms before a page.",
             "minimum": 0,
-            "title": "Offset",
             "type": "integer"
           }
         },
         "required": [
           "file_path"
         ],
-        "title": "list_formsArguments",
         "type": "object"
       },
       "name": "xlide_list_forms",
@@ -1245,7 +1097,6 @@
         "properties": {
           "file_path": {
             "description": "Absolute path to the Office file.",
-            "title": "File Path",
             "type": "string"
           },
           "max_results": {
@@ -1253,21 +1104,18 @@
             "description": "Return at most this many modules.",
             "maximum": 300,
             "minimum": 1,
-            "title": "Max Results",
             "type": "integer"
           },
           "offset": {
             "default": 0,
             "description": "Skip this many modules before a page.",
             "minimum": 0,
-            "title": "Offset",
             "type": "integer"
           }
         },
         "required": [
           "file_path"
         ],
-        "title": "list_modulesArguments",
         "type": "object"
       },
       "name": "xlide_list_modules",
@@ -1284,7 +1132,6 @@
         "properties": {
           "file_path": {
             "description": "Absolute path to the Office file.",
-            "title": "File Path",
             "type": "string"
           },
           "max_results": {
@@ -1292,19 +1139,16 @@
             "description": "Most procedures to return.",
             "maximum": 1000,
             "minimum": 1,
-            "title": "Max Results",
             "type": "integer"
           },
           "module_name": {
             "description": "Module name, matched without case.",
-            "title": "Module Name",
             "type": "string"
           },
           "offset": {
             "default": 0,
             "description": "Procedures to skip.",
             "minimum": 0,
-            "title": "Offset",
             "type": "integer"
           }
         },
@@ -1312,7 +1156,6 @@
           "file_path",
           "module_name"
         ],
-        "title": "list_proceduresArguments",
         "type": "object"
       },
       "name": "xlide_list_procedures",
@@ -1332,24 +1175,20 @@
             "description": "Return at most this many files.",
             "maximum": 2000,
             "minimum": 1,
-            "title": "Max Results",
             "type": "integer"
           },
           "offset": {
             "default": 0,
             "description": "Skip this many files before a page.",
             "minimum": 0,
-            "title": "Offset",
             "type": "integer"
           },
           "subfolder": {
             "default": "",
             "description": "Limit the search to this folder. Empty searches every workspace root.",
-            "title": "Subfolder",
             "type": "string"
           }
         },
-        "title": "list_projectsArguments",
         "type": "object"
       },
       "name": "xlide_list_projects",
@@ -1366,7 +1205,6 @@
         "properties": {
           "file_path": {
             "description": "Absolute path to the Excel workbook.",
-            "title": "File Path",
             "type": "string"
           },
           "max_results": {
@@ -1374,21 +1212,18 @@
             "description": "Return at most this many queries.",
             "maximum": 300,
             "minimum": 1,
-            "title": "Max Results",
             "type": "integer"
           },
           "offset": {
             "default": 0,
             "description": "Skip this many queries before a page.",
             "minimum": 0,
-            "title": "Offset",
             "type": "integer"
           }
         },
         "required": [
           "file_path"
         ],
-        "title": "list_queriesArguments",
         "type": "object"
       },
       "name": "xlide_list_queries",
@@ -1405,14 +1240,12 @@
         "properties": {
           "file_path": {
             "description": "Absolute path to the Office file.",
-            "title": "File Path",
             "type": "string"
           }
         },
         "required": [
           "file_path"
         ],
-        "title": "list_referencesArguments",
         "type": "object"
       },
       "name": "xlide_list_references",
@@ -1429,7 +1262,6 @@
         "properties": {
           "file_path": {
             "description": "Absolute path to the Excel file.",
-            "title": "File Path",
             "type": "string"
           },
           "max_results": {
@@ -1437,27 +1269,23 @@
             "description": "Return at most this many per sheet.",
             "maximum": 300,
             "minimum": 1,
-            "title": "Max Results",
             "type": "integer"
           },
           "offset": {
             "default": 0,
             "description": "Skip this many shapes on one sheet.",
             "minimum": 0,
-            "title": "Offset",
             "type": "integer"
           },
           "sheet": {
             "default": "",
             "description": "One worksheet. Empty lists every sheet's shapes.",
-            "title": "Sheet",
             "type": "string"
           }
         },
         "required": [
           "file_path"
         ],
-        "title": "list_shapesArguments",
         "type": "object"
       },
       "name": "xlide_list_shapes",
@@ -1474,21 +1302,18 @@
         "properties": {
           "file_path": {
             "description": "Absolute path to the Excel file.",
-            "title": "File Path",
             "type": "string"
           },
           "timeout": {
             "default": 0,
             "description": "Seconds allowed if Excel has to answer.",
             "minimum": 0,
-            "title": "Timeout",
             "type": "number"
           }
         },
         "required": [
           "file_path"
         ],
-        "title": "list_sheetsArguments",
         "type": "object"
       },
       "name": "xlide_list_sheets",
@@ -1507,44 +1332,37 @@
             "default": 0,
             "description": "Last source line. 0 means the end.",
             "minimum": 0,
-            "title": "End Line",
             "type": "integer"
           },
           "module_name": {
             "description": "Module name as the editor shows it.",
-            "title": "Module Name",
             "type": "string"
           },
           "pid": {
             "default": 0,
             "description": "Which session, by process id.",
-            "title": "Pid",
             "type": "integer"
           },
           "project": {
             "default": "",
             "description": "Which project, when two documents are open and both hold a module of this name.",
-            "title": "Project",
             "type": "string"
           },
           "start_line": {
             "default": 0,
             "description": "First source line. 0 means the start.",
             "minimum": 0,
-            "title": "Start Line",
             "type": "integer"
           },
           "surface_only": {
             "default": false,
             "description": "Read the modern editor's own copy, which only exists for an open tab. Off reads the module through the editor, which always answers.",
-            "title": "Surface Only",
             "type": "boolean"
           }
         },
         "required": [
           "module_name"
         ],
-        "title": "live_read_moduleArguments",
         "type": "object"
       },
       "name": "xlide_live_read_module",
@@ -1562,25 +1380,21 @@
           "pid": {
             "default": 0,
             "description": "Which session, by process id.",
-            "title": "Pid",
             "type": "integer"
           },
           "query": {
             "default": "",
             "description": "Query string for the route, such as 'name=Module1' or 'type=Range'.",
-            "title": "Query",
             "type": "string"
           },
           "route": {
             "description": "One of the read routes listed above.",
-            "title": "Route",
             "type": "string"
           }
         },
         "required": [
           "route"
         ],
-        "title": "live_requestArguments",
         "type": "object"
       },
       "name": "xlide_live_request",
@@ -1595,7 +1409,6 @@
       "description": "Lists the running xlide_vbide sessions this machine can reach: one per Office process that has opened the Visual Basic Editor with the add-in loaded. Use it to find out whether the user has a live editor before asking about what is on their screen. Windows only, and the add-in's local API has to be switched on by the user. Each session is probed before it is listed, because a discovery file outlives the process that wrote it.",
       "input_schema": {
         "properties": {},
-        "title": "live_sessionsArguments",
         "type": "object"
       },
       "name": "xlide_live_sessions",
@@ -1613,11 +1426,9 @@
           "pid": {
             "default": 0,
             "description": "Which session, by process id. 0 uses the only one, or refuses.",
-            "title": "Pid",
             "type": "integer"
           }
         },
-        "title": "live_stateArguments",
         "type": "object"
       },
       "name": "xlide_live_state",
@@ -1635,30 +1446,25 @@
           "action": {
             "default": "list",
             "description": "list, set, reply, resolve or remove.",
-            "title": "Action",
             "type": "string"
           },
           "author": {
             "default": "Agent",
             "description": "Who wrote it, as the workbook shows the name.",
-            "title": "Author",
             "type": "string"
           },
           "cell": {
             "default": "",
             "description": "The cell, such as B4. For list, empty lists the sheet.",
-            "title": "Cell",
             "type": "string"
           },
           "file_path": {
             "description": "Absolute path to the Excel file.",
-            "title": "File Path",
             "type": "string"
           },
           "kind": {
             "default": "note",
             "description": "For set: 'note' or 'thread'.",
-            "title": "Kind",
             "type": "string"
           },
           "max_results": {
@@ -1666,37 +1472,31 @@
             "description": "For list: most comments to return.",
             "maximum": 300,
             "minimum": 1,
-            "title": "Max Results",
             "type": "integer"
           },
           "offset": {
             "default": 0,
             "description": "For list: comments to skip.",
             "minimum": 0,
-            "title": "Offset",
             "type": "integer"
           },
           "resolved": {
             "default": true,
             "description": "For resolve: false opens a thread again.",
-            "title": "Resolved",
             "type": "boolean"
           },
           "sheet": {
             "description": "Worksheet name, matched without case.",
-            "title": "Sheet",
             "type": "string"
           },
           "text": {
             "default": "",
             "description": "For set and reply: what the comment says.",
-            "title": "Text",
             "type": "string"
           },
           "visible": {
             "default": false,
             "description": "For a note: shown all the time, not only on hover.",
-            "title": "Visible",
             "type": "boolean"
           }
         },
@@ -1704,7 +1504,6 @@
           "file_path",
           "sheet"
         ],
-        "title": "manage_commentArguments",
         "type": "object"
       },
       "name": "xlide_manage_comment",
@@ -1722,7 +1521,6 @@
           "action": {
             "default": "list",
             "description": "list, add or clear.",
-            "title": "Action",
             "type": "string"
           },
           "bold": {
@@ -1735,36 +1533,30 @@
               }
             ],
             "default": null,
-            "description": "Make matching cells bold.",
-            "title": "Bold"
+            "description": "Make matching cells bold."
           },
           "cell_range": {
             "default": "",
             "description": "For add and clear: the range. Empty clears the whole sheet.",
-            "title": "Cell Range",
             "type": "string"
           },
           "file_path": {
             "description": "Absolute path to the Excel file.",
-            "title": "File Path",
             "type": "string"
           },
           "fill_color": {
             "default": "",
             "description": "Fill to paint matching cells, as hex.",
-            "title": "Fill Color",
             "type": "string"
           },
           "font_color": {
             "default": "",
             "description": "Text colour for matching cells, as hex.",
-            "title": "Font Color",
             "type": "string"
           },
           "formula": {
             "default": "",
             "description": "For expression: a formula for the range's top-left cell.",
-            "title": "Formula",
             "type": "string"
           },
           "max_results": {
@@ -1772,43 +1564,36 @@
             "description": "For list: most to return.",
             "maximum": 300,
             "minimum": 1,
-            "title": "Max Results",
             "type": "integer"
           },
           "offset": {
             "default": 0,
             "description": "For list: format ranges to skip.",
             "minimum": 0,
-            "title": "Offset",
             "type": "integer"
           },
           "operator": {
             "default": "greaterThan",
             "description": "For cell_is: greaterThan, between, etc.",
-            "title": "Operator",
             "type": "string"
           },
           "other_value": {
             "default": "",
             "description": "For cell_is with between: the second value.",
-            "title": "Other Value",
             "type": "string"
           },
           "rule": {
             "default": "cell_is",
             "description": "cell_is, expression, color_scale or data_bar.",
-            "title": "Rule",
             "type": "string"
           },
           "sheet": {
             "description": "Worksheet name, matched without case.",
-            "title": "Sheet",
             "type": "string"
           },
           "value": {
             "default": "",
             "description": "For cell_is: the value compared against.",
-            "title": "Value",
             "type": "string"
           }
         },
@@ -1816,7 +1601,6 @@
           "file_path",
           "sheet"
         ],
-        "title": "manage_conditional_formatArguments",
         "type": "object"
       },
       "name": "xlide_manage_conditional_format",
@@ -1834,71 +1618,59 @@
           "action": {
             "default": "list",
             "description": "list, set, reapply or clear.",
-            "title": "Action",
             "type": "string"
           },
           "cell_range": {
             "default": "",
             "description": "For set on a sheet: the block with its header row, such as A1:F200. Empty keeps the range of the filter already there.",
-            "title": "Cell Range",
             "type": "string"
           },
           "column": {
             "default": "",
             "description": "For set: the column, by header text or by number from 1 in the range.",
-            "title": "Column",
             "type": "string"
           },
           "criteria1": {
             "default": "",
             "description": "For set: Criteria1, such as '>=10' or '=West'.",
-            "title": "Criteria1",
             "type": "string"
           },
           "criteria2": {
             "default": "",
             "description": "For set: Criteria2, such as '<100'.",
-            "title": "Criteria2",
             "type": "string"
           },
           "dynamic": {
             "default": "",
             "description": "For set: aboveAverage, belowAverage, today, yesterday, tomorrow, thisWeek, lastWeek, nextWeek, thisMonth, lastMonth, nextMonth, thisQuarter, lastQuarter, nextQuarter, thisYear, lastYear, nextYear, yearToDate, Q1 to Q4 or M1 to M12.",
-            "title": "Dynamic",
             "type": "string"
           },
           "file_path": {
             "description": "Absolute path to the Excel file.",
-            "title": "File Path",
             "type": "string"
           },
           "match_all": {
             "default": true,
             "description": "With two criteria: true keeps rows meeting both, false either.",
-            "title": "Match All",
             "type": "boolean"
           },
           "percent": {
             "default": false,
             "description": "top counts percent rather than items.",
-            "title": "Percent",
             "type": "boolean"
           },
           "sheet": {
             "description": "Worksheet name, matched without case.",
-            "title": "Sheet",
             "type": "string"
           },
           "table": {
             "default": "",
             "description": "Filter this Excel table rather than a range.",
-            "title": "Table",
             "type": "string"
           },
           "top": {
             "default": 0,
             "description": "For set: keep the top N items, or with a negative N the bottom N.",
-            "title": "Top",
             "type": "integer"
           }
         },
@@ -1906,7 +1678,6 @@
           "file_path",
           "sheet"
         ],
-        "title": "manage_filterArguments",
         "type": "object"
       },
       "name": "xlide_manage_filter",
@@ -1923,59 +1694,49 @@
         "properties": {
           "action": {
             "description": "'create', 'rename' or 'delete'.",
-            "title": "Action",
             "type": "string"
           },
           "allow_invalidate_signature": {
             "default": false,
             "description": "Permit saving a change that removes the VBA project's digital signature, where applicable. Set true only after the user agrees.",
-            "title": "Allow Invalidate Signature",
             "type": "boolean"
           },
           "allow_protected": {
             "default": false,
             "description": "Permit saving a password-protected VBA project. Set true only after the user agrees.",
-            "title": "Allow Protected",
             "type": "boolean"
           },
           "caption": {
             "default": "",
             "description": "For create: the caption it opens with.",
-            "title": "Caption",
             "type": "string"
           },
           "design": {
             "default": "form",
             "description": "For create in Access: 'form' or 'report'. Elsewhere, a form.",
-            "title": "Design",
             "type": "string"
           },
           "file_path": {
             "description": "Absolute path to the Office file.",
-            "title": "File Path",
             "type": "string"
           },
           "form_name": {
             "description": "The form or report to act on.",
-            "title": "Form Name",
             "type": "string"
           },
           "height": {
             "default": 0.0,
             "description": "For create.",
-            "title": "Height",
             "type": "number"
           },
           "new_name": {
             "default": "",
             "description": "For rename: the new name.",
-            "title": "New Name",
             "type": "string"
           },
           "width": {
             "default": 0.0,
             "description": "For create. Points for a UserForm, twips for Access.",
-            "title": "Width",
             "type": "number"
           }
         },
@@ -1984,7 +1745,6 @@
           "action",
           "form_name"
         ],
-        "title": "manage_formArguments",
         "type": "object"
       },
       "name": "xlide_manage_form",
@@ -2002,30 +1762,25 @@
           "action": {
             "default": "list",
             "description": "list, add or remove.",
-            "title": "Action",
             "type": "string"
           },
           "cell_range": {
             "default": "",
             "description": "For add and remove: the cell or range.",
-            "title": "Cell Range",
             "type": "string"
           },
           "display": {
             "default": "",
             "description": "For add: text to put in the cell.",
-            "title": "Display",
             "type": "string"
           },
           "file_path": {
             "description": "Absolute path to the Excel file.",
-            "title": "File Path",
             "type": "string"
           },
           "location": {
             "default": "",
             "description": "For add: a place in this workbook, like Summary!A1.",
-            "title": "Location",
             "type": "string"
           },
           "max_results": {
@@ -2033,31 +1788,26 @@
             "description": "For list: most links to return.",
             "maximum": 300,
             "minimum": 1,
-            "title": "Max Results",
             "type": "integer"
           },
           "offset": {
             "default": 0,
             "description": "For list: links to skip.",
             "minimum": 0,
-            "title": "Offset",
             "type": "integer"
           },
           "sheet": {
             "description": "Worksheet name, matched without case.",
-            "title": "Sheet",
             "type": "string"
           },
           "target": {
             "default": "",
             "description": "For add: a URL or file path to open.",
-            "title": "Target",
             "type": "string"
           },
           "tooltip": {
             "default": "",
             "description": "For add: the hover text.",
-            "title": "Tooltip",
             "type": "string"
           }
         },
@@ -2065,7 +1815,6 @@
           "file_path",
           "sheet"
         ],
-        "title": "manage_hyperlinkArguments",
         "type": "object"
       },
       "name": "xlide_manage_hyperlink",
@@ -2083,12 +1832,10 @@
           "action": {
             "default": "list",
             "description": "list, add or remove.",
-            "title": "Action",
             "type": "string"
           },
           "file_path": {
             "description": "Absolute path to the Excel file.",
-            "title": "File Path",
             "type": "string"
           },
           "max_results": {
@@ -2096,39 +1843,33 @@
             "description": "For list: most names to return.",
             "maximum": 300,
             "minimum": 1,
-            "title": "Max Results",
             "type": "integer"
           },
           "name": {
             "default": "",
             "description": "For add and remove: the defined name.",
-            "title": "Name",
             "type": "string"
           },
           "offset": {
             "default": 0,
             "description": "For list: names to skip.",
             "minimum": 0,
-            "title": "Offset",
             "type": "integer"
           },
           "refers_to": {
             "default": "",
             "description": "For add: what it points at, such as Data!$A$1:$A$50.",
-            "title": "Refers To",
             "type": "string"
           },
           "scope": {
             "default": "",
             "description": "A sheet name to scope it to that sheet. Empty means the workbook.",
-            "title": "Scope",
             "type": "string"
           }
         },
         "required": [
           "file_path"
         ],
-        "title": "manage_nameArguments",
         "type": "object"
       },
       "name": "xlide_manage_name",
@@ -2145,41 +1886,34 @@
         "properties": {
           "action": {
             "description": "'add' or 'remove'.",
-            "title": "Action",
             "type": "string"
           },
           "allow_invalidate_signature": {
             "default": false,
             "description": "Permit saving a change that removes the VBA project's digital signature, where applicable. Set true only after the user agrees.",
-            "title": "Allow Invalidate Signature",
             "type": "boolean"
           },
           "allow_protected": {
             "default": false,
             "description": "Permit saving a password-protected VBA project. Set true only after the user agrees.",
-            "title": "Allow Protected",
             "type": "boolean"
           },
           "file_path": {
             "description": "Absolute path to the Office file.",
-            "title": "File Path",
             "type": "string"
           },
           "guid": {
             "default": "",
             "description": "For add: the library's GUID, when it is not registered on this machine. library is then the name the reference is recorded under.",
-            "title": "Guid",
             "type": "string"
           },
           "library": {
             "description": "For add: the library's description, the name code uses, or Excel, Word, PowerPoint or Access. For remove: the name xlide_list_references reports, or the GUID.",
-            "title": "Library",
             "type": "string"
           },
           "version": {
             "default": "",
             "description": "For add with guid: major.minor in hexadecimal, as the registry spells it, such as 1.0 or 2.8. Empty takes the newest registered, or 1.0.",
-            "title": "Version",
             "type": "string"
           }
         },
@@ -2188,7 +1922,6 @@
           "action",
           "library"
         ],
-        "title": "manage_referenceArguments",
         "type": "object"
       },
       "name": "xlide_manage_reference",
@@ -2205,47 +1938,39 @@
         "properties": {
           "action": {
             "description": "insert, delete, resize, hide, show, group or ungroup.",
-            "title": "Action",
             "type": "string"
           },
           "collapsed": {
             "default": false,
             "description": "For group: start the new group collapsed.",
-            "title": "Collapsed",
             "type": "boolean"
           },
           "count": {
             "default": 1,
             "description": "How many, counting from first.",
             "minimum": 1,
-            "title": "Count",
             "type": "integer"
           },
           "file_path": {
             "description": "Absolute path to the Excel file.",
-            "title": "File Path",
             "type": "string"
           },
           "first": {
             "description": "First row or column, 1-based. Column A is 1.",
             "minimum": 1,
-            "title": "First",
             "type": "integer"
           },
           "sheet": {
             "description": "Worksheet name, matched without case.",
-            "title": "Sheet",
             "type": "string"
           },
           "size": {
             "default": -1,
             "description": "For resize: column width in characters, or row height in points. -1 restores the sheet default.",
-            "title": "Size",
             "type": "number"
           },
           "which": {
             "description": "'rows' or 'columns'.",
-            "title": "Which",
             "type": "string"
           }
         },
@@ -2256,7 +1981,6 @@
           "which",
           "first"
         ],
-        "title": "manage_rows_columnsArguments",
         "type": "object"
       },
       "name": "xlide_manage_rows_columns",
@@ -2273,96 +1997,80 @@
         "properties": {
           "action": {
             "description": "'add' or 'remove'.",
-            "title": "Action",
             "type": "string"
           },
           "cell": {
             "default": "",
             "description": "For add: the top-left cell, such as B2.",
-            "title": "Cell",
             "type": "string"
           },
           "file_path": {
             "description": "Absolute path to the Excel file.",
-            "title": "File Path",
             "type": "string"
           },
           "geometry": {
             "default": "",
             "description": "For kind='shape': the preset, such as rect, roundRect or ellipse.",
-            "title": "Geometry",
             "type": "string"
           },
           "height": {
             "default": 0.0,
             "description": "Points. 0 picks one.",
             "minimum": 0,
-            "title": "Height",
             "type": "number"
           },
           "image_path": {
             "default": "",
             "description": "For kind='picture': a PNG, JPEG or GIF file.",
-            "title": "Image Path",
             "type": "string"
           },
           "kind": {
             "default": "button",
             "description": "For add: button, checkBox, optionButton, dropDown, listBox, scrollBar, spinner, label, groupBox, shape, textBox, line or picture.",
-            "title": "Kind",
             "type": "string"
           },
           "left": {
             "default": -1.0,
             "description": "For add without cell: points from the left.",
-            "title": "Left",
             "type": "number"
           },
           "linked_cell": {
             "default": "",
             "description": "The cell a control writes its value to: $D$6.",
-            "title": "Linked Cell",
             "type": "string"
           },
           "list_range": {
             "default": "",
             "description": "The cells a list or drop-down offers: $H$1:$H$9.",
-            "title": "List Range",
             "type": "string"
           },
           "macro": {
             "default": "",
             "description": "The procedure a click runs: Proc or Module.Proc.",
-            "title": "Macro",
             "type": "string"
           },
           "shape_name": {
             "description": "The shape's name: new for add, as listed for remove.",
-            "title": "Shape Name",
             "type": "string"
           },
           "sheet": {
             "description": "Worksheet name, matched without case.",
-            "title": "Sheet",
             "type": "string"
           },
           "text": {
             "default": "",
             "description": "A control's caption, a shape's text, or a picture's alt text.",
-            "title": "Text",
             "type": "string"
           },
           "top": {
             "default": -1.0,
             "description": "For add without cell: points from the top.",
-            "title": "Top",
             "type": "number"
           },
           "width": {
             "default": 0.0,
             "description": "Points. 0 picks one.",
             "minimum": 0,
-            "title": "Width",
             "type": "number"
           }
         },
@@ -2372,7 +2080,6 @@
           "action",
           "shape_name"
         ],
-        "title": "manage_shapeArguments",
         "type": "object"
       },
       "name": "xlide_manage_shape",
@@ -2389,42 +2096,35 @@
         "properties": {
           "action": {
             "description": "add, remove, rename, move, hide, show, protect or unprotect.",
-            "title": "Action",
             "type": "string"
           },
           "file_path": {
             "description": "Absolute path to the Excel file.",
-            "title": "File Path",
             "type": "string"
           },
           "index": {
             "default": -1,
             "description": "For add and move: 0-based position. -1 means the end.",
-            "title": "Index",
             "type": "integer"
           },
           "new_name": {
             "default": "",
             "description": "For rename: the new name.",
-            "title": "New Name",
             "type": "string"
           },
           "password": {
             "default": "",
             "description": "For protect: an optional password. Excel's sheet password is obfuscation, not encryption, so do not use one the user relies on elsewhere.",
-            "title": "Password",
             "type": "string"
           },
           "sheet": {
             "default": "",
             "description": "The sheet to act on. For add, the name to give the new one.",
-            "title": "Sheet",
             "type": "string"
           },
           "very_hidden": {
             "default": false,
             "description": "For hide: hide it so that Excel's own Unhide dialog does not list it. Only the VBA editor can bring it back.",
-            "title": "Very Hidden",
             "type": "boolean"
           }
         },
@@ -2432,7 +2132,6 @@
           "file_path",
           "action"
         ],
-        "title": "manage_sheetArguments",
         "type": "object"
       },
       "name": "xlide_manage_sheet",
@@ -2450,18 +2149,15 @@
           "action": {
             "default": "list",
             "description": "list, add or remove.",
-            "title": "Action",
             "type": "string"
           },
           "cell_range": {
             "default": "",
             "description": "For add: the range including its header row, such as A1:D20.",
-            "title": "Cell Range",
             "type": "string"
           },
           "file_path": {
             "description": "Absolute path to the Excel file.",
-            "title": "File Path",
             "type": "string"
           },
           "max_results": {
@@ -2469,39 +2165,33 @@
             "description": "For list: most tables to return.",
             "maximum": 500,
             "minimum": 1,
-            "title": "Max Results",
             "type": "integer"
           },
           "offset": {
             "default": 0,
             "description": "For list: tables to skip.",
             "minimum": 0,
-            "title": "Offset",
             "type": "integer"
           },
           "sheet": {
             "default": "",
             "description": "Worksheet. Empty lists every sheet's tables.",
-            "title": "Sheet",
             "type": "string"
           },
           "table_name": {
             "default": "",
             "description": "For add and remove: the table's name.",
-            "title": "Table Name",
             "type": "string"
           },
           "totals_row": {
             "default": false,
             "description": "For add: give the table a totals row.",
-            "title": "Totals Row",
             "type": "boolean"
           }
         },
         "required": [
           "file_path"
         ],
-        "title": "manage_tableArguments",
         "type": "object"
       },
       "name": "xlide_manage_table",
@@ -2519,48 +2209,40 @@
           "action": {
             "default": "list",
             "description": "list, add or clear.",
-            "title": "Action",
             "type": "string"
           },
           "allow_blank": {
             "default": true,
             "description": "Let the cell be left empty.",
-            "title": "Allow Blank",
             "type": "boolean"
           },
           "cell_range": {
             "default": "",
             "description": "For add and clear: the range. Empty clears the whole sheet.",
-            "title": "Cell Range",
             "type": "string"
           },
           "error_message": {
             "default": "",
             "description": "What Excel says when the entry is refused.",
-            "title": "Error Message",
             "type": "string"
           },
           "file_path": {
             "description": "Absolute path to the Excel file.",
-            "title": "File Path",
             "type": "string"
           },
           "formula1": {
             "default": "",
             "description": "The allowed values. For kind='list', either 'Red,Green,Blue' or a range like $H$1:$H$9. For the others, the bound, such as 0.",
-            "title": "Formula1",
             "type": "string"
           },
           "formula2": {
             "default": "",
             "description": "The second bound, for between and notBetween.",
-            "title": "Formula2",
             "type": "string"
           },
           "kind": {
             "default": "list",
             "description": "whole, decimal, list, date, time, textLength or custom.",
-            "title": "Kind",
             "type": "string"
           },
           "max_results": {
@@ -2568,25 +2250,21 @@
             "description": "For list: most to return.",
             "maximum": 300,
             "minimum": 1,
-            "title": "Max Results",
             "type": "integer"
           },
           "offset": {
             "default": 0,
             "description": "For list: validations to skip.",
             "minimum": 0,
-            "title": "Offset",
             "type": "integer"
           },
           "operator": {
             "default": "between",
             "description": "between, greaterThan, lessThan and so on.",
-            "title": "Operator",
             "type": "string"
           },
           "sheet": {
             "description": "Worksheet name, matched without case.",
-            "title": "Sheet",
             "type": "string"
           }
         },
@@ -2594,7 +2272,6 @@
           "file_path",
           "sheet"
         ],
-        "title": "manage_validationArguments",
         "type": "object"
       },
       "name": "xlide_manage_validation",
@@ -2612,31 +2289,26 @@
           "bring_to_front": {
             "default": true,
             "description": "Bring its window forward. False leaves it behind.",
-            "title": "Bring To Front",
             "type": "boolean"
           },
           "file_path": {
             "description": "Absolute path to the Office file.",
-            "title": "File Path",
             "type": "string"
           },
           "new_instance": {
             "default": false,
             "description": "Open it in a new instance of the application rather than the one running. PowerPoint has only one; Access always gets its own.",
-            "title": "New Instance",
             "type": "boolean"
           },
           "read_only": {
             "default": false,
             "description": "Open a copy that cannot be saved over it.",
-            "title": "Read Only",
             "type": "boolean"
           }
         },
         "required": [
           "file_path"
         ],
-        "title": "open_in_appArguments",
         "type": "object"
       },
       "name": "xlide_open_in_app",
@@ -2653,12 +2325,10 @@
         "properties": {
           "file_path": {
             "description": "Absolute path to the Excel file.",
-            "title": "File Path",
             "type": "string"
           },
           "sheet": {
             "description": "Worksheet name, matched without case.",
-            "title": "Sheet",
             "type": "string"
           }
         },
@@ -2666,7 +2336,6 @@
           "file_path",
           "sheet"
         ],
-        "title": "page_setupArguments",
         "type": "object"
       },
       "name": "xlide_page_setup",
@@ -2683,14 +2352,12 @@
         "properties": {
           "file_path": {
             "description": "Absolute path to the Office file.",
-            "title": "File Path",
             "type": "string"
           }
         },
         "required": [
           "file_path"
         ],
-        "title": "project_infoArguments",
         "type": "object"
       },
       "name": "xlide_project_info",
@@ -2707,7 +2374,6 @@
         "properties": {
           "file_path": {
             "description": "Absolute path to the Access database.",
-            "title": "File Path",
             "type": "string"
           },
           "max_chars": {
@@ -2715,19 +2381,16 @@
             "description": "Most SQL characters to return.",
             "maximum": 40000,
             "minimum": 1,
-            "title": "Max Chars",
             "type": "integer"
           },
           "offset": {
             "default": 0,
             "description": "Characters to skip.",
             "minimum": 0,
-            "title": "Offset",
             "type": "integer"
           },
           "query_name": {
             "description": "Saved query name, matched without case.",
-            "title": "Query Name",
             "type": "string"
           }
         },
@@ -2735,7 +2398,6 @@
           "file_path",
           "query_name"
         ],
-        "title": "read_access_queryArguments",
         "type": "object"
       },
       "name": "xlide_read_access_query",
@@ -2753,35 +2415,29 @@
           "calculate": {
             "default": false,
             "description": "For .xlsx, .xlsm and .xlam, work formulas out in memory before reading. The file is not changed. Binary .xlsb and .xls reads use Excel instead.",
-            "title": "Calculate",
             "type": "boolean"
           },
           "cell_range": {
             "description": "A1-style range, such as A1:D50, or a single cell.",
-            "title": "Cell Range",
             "type": "string"
           },
           "file_path": {
             "description": "Absolute path to the Excel file.",
-            "title": "File Path",
             "type": "string"
           },
           "include": {
             "default": "values",
             "description": "'values', 'formulas', 'both', 'text' for what each cell shows, such as 12.5% or 1/15/2024, or 'rich_text' for the font runs of text written in more than one font.",
-            "title": "Include",
             "type": "string"
           },
           "sheet": {
             "description": "Worksheet name, matched without case.",
-            "title": "Sheet",
             "type": "string"
           },
           "timeout": {
             "default": 0,
             "description": "Seconds allowed if Excel has to answer.",
             "minimum": 0,
-            "title": "Timeout",
             "type": "number"
           }
         },
@@ -2790,7 +2446,6 @@
           "sheet",
           "cell_range"
         ],
-        "title": "read_cellsArguments",
         "type": "object"
       },
       "name": "xlide_read_cells",
@@ -2807,18 +2462,15 @@
         "properties": {
           "file_path": {
             "description": "Absolute path to the Office file.",
-            "title": "File Path",
             "type": "string"
           },
           "form_name": {
             "description": "Form name, matched without case.",
-            "title": "Form Name",
             "type": "string"
           },
           "include_properties": {
             "default": true,
             "description": "Include each control's set properties. Off gives just the tree.",
-            "title": "Include Properties",
             "type": "boolean"
           },
           "max_controls": {
@@ -2826,14 +2478,12 @@
             "description": "Return at most this many controls.",
             "maximum": 300,
             "minimum": 1,
-            "title": "Max Controls",
             "type": "integer"
           },
           "offset": {
             "default": 0,
             "description": "Skip this many controls before a page.",
             "minimum": 0,
-            "title": "Offset",
             "type": "integer"
           }
         },
@@ -2841,7 +2491,6 @@
           "file_path",
           "form_name"
         ],
-        "title": "read_formArguments",
         "type": "object"
       },
       "name": "xlide_read_form",
@@ -2860,18 +2509,15 @@
             "default": 0,
             "description": "Last line to return. 0 means the end.",
             "minimum": 0,
-            "title": "End Line",
             "type": "integer"
           },
           "file_path": {
             "description": "Absolute path to the Office file.",
-            "title": "File Path",
             "type": "string"
           },
           "include_header": {
             "default": false,
             "description": "Include the Attribute VB_* header. Off by default: the header is managed for you on write, and editing it by hand is how a module loses its binding to a sheet or a form.",
-            "title": "Include Header",
             "type": "boolean"
           },
           "line_ranges": {
@@ -2890,19 +2536,16 @@
               }
             ],
             "default": null,
-            "description": "Optional list of [first, last] inclusive 1-based line ranges.",
-            "title": "Line Ranges"
+            "description": "Optional list of [first, last] inclusive 1-based line ranges."
           },
           "module_name": {
             "description": "Module name, matched without case.",
-            "title": "Module Name",
             "type": "string"
           },
           "start_line": {
             "default": 0,
             "description": "First line to return. 0 means the start.",
             "minimum": 0,
-            "title": "Start Line",
             "type": "integer"
           }
         },
@@ -2910,7 +2553,6 @@
           "file_path",
           "module_name"
         ],
-        "title": "read_moduleArguments",
         "type": "object"
       },
       "name": "xlide_read_module",
@@ -2929,24 +2571,20 @@
             "default": 0,
             "description": "Last formula line. 0 means the end.",
             "minimum": 0,
-            "title": "End Line",
             "type": "integer"
           },
           "file_path": {
             "description": "Absolute path to the Excel workbook.",
-            "title": "File Path",
             "type": "string"
           },
           "query_name": {
             "description": "Query name, matched without case.",
-            "title": "Query Name",
             "type": "string"
           },
           "start_line": {
             "default": 0,
             "description": "First formula line. 0 means the start.",
             "minimum": 0,
-            "title": "Start Line",
             "type": "integer"
           }
         },
@@ -2954,7 +2592,6 @@
           "file_path",
           "query_name"
         ],
-        "title": "read_queryArguments",
         "type": "object"
       },
       "name": "xlide_read_query",
@@ -2971,7 +2608,6 @@
         "properties": {
           "cell_range": {
             "description": "Range such as A1:D20.",
-            "title": "Cell Range",
             "type": "string"
           },
           "columns": {
@@ -2987,23 +2623,19 @@
               }
             ],
             "default": null,
-            "description": "Column letters to compare; omit for all.",
-            "title": "Columns"
+            "description": "Column letters to compare; omit for all."
           },
           "file_path": {
             "description": "Absolute path to the Excel file.",
-            "title": "File Path",
             "type": "string"
           },
           "header": {
             "default": false,
             "description": "For a plain range: keep its first row.",
-            "title": "Header",
             "type": "boolean"
           },
           "sheet": {
             "description": "Worksheet name, matched without case.",
-            "title": "Sheet",
             "type": "string"
           }
         },
@@ -3012,7 +2644,6 @@
           "sheet",
           "cell_range"
         ],
-        "title": "remove_duplicatesArguments",
         "type": "object"
       },
       "name": "xlide_remove_duplicates",
@@ -3030,28 +2661,23 @@
           "allow_invalidate_signature": {
             "default": false,
             "description": "Permit saving a change that removes the VBA project's digital signature, where applicable. Set true only after the user agrees.",
-            "title": "Allow Invalidate Signature",
             "type": "boolean"
           },
           "allow_protected": {
             "default": false,
             "description": "Permit saving a password-protected VBA project. Set true only after the user agrees.",
-            "title": "Allow Protected",
             "type": "boolean"
           },
           "file_path": {
             "description": "Absolute path to the Office file.",
-            "title": "File Path",
             "type": "string"
           },
           "module_name": {
             "description": "Module to rename.",
-            "title": "Module Name",
             "type": "string"
           },
           "new_name": {
             "description": "New name. A valid VBA identifier.",
-            "title": "New Name",
             "type": "string"
           }
         },
@@ -3060,7 +2686,6 @@
           "module_name",
           "new_name"
         ],
-        "title": "rename_moduleArguments",
         "type": "object"
       },
       "name": "xlide_rename_module",
@@ -3077,12 +2702,10 @@
         "properties": {
           "file_path": {
             "description": "Absolute path to the Office file to repair.",
-            "title": "File Path",
             "type": "string"
           },
           "output_path": {
             "description": "Absolute path to write the repaired copy. Must not exist.",
-            "title": "Output Path",
             "type": "string"
           }
         },
@@ -3090,7 +2713,6 @@
           "file_path",
           "output_path"
         ],
-        "title": "repair_fileArguments",
         "type": "object"
       },
       "name": "xlide_repair_file",
@@ -3108,17 +2730,14 @@
           "code": {
             "default": "",
             "description": "One rule code. Empty lists them all.",
-            "title": "Code",
             "type": "string"
           },
           "search": {
             "default": "",
             "description": "Only rules whose code or title contains this.",
-            "title": "Search",
             "type": "string"
           }
         },
-        "title": "rulesArguments",
         "type": "object"
       },
       "name": "xlide_rules",
@@ -3144,36 +2763,30 @@
               }
             ],
             "default": null,
-            "description": "Arguments, in order. Scalars only.",
-            "title": "Args"
+            "description": "Arguments, in order. Scalars only."
           },
           "file_path": {
             "description": "Absolute path to the Office file.",
-            "title": "File Path",
             "type": "string"
           },
           "procedure": {
             "description": "Procedure to call, as 'Proc' or 'Module.Proc'.",
-            "title": "Procedure",
             "type": "string"
           },
           "read_only": {
             "default": true,
             "description": "Open the document read-only. False lets the macro change it.",
-            "title": "Read Only",
             "type": "boolean"
           },
           "save": {
             "default": false,
             "description": "Save the document after the run. Needs read_only=false.",
-            "title": "Save",
             "type": "boolean"
           },
           "timeout": {
             "default": 0,
             "description": "Seconds before the run is terminated.",
             "minimum": 0,
-            "title": "Timeout",
             "type": "number"
           }
         },
@@ -3181,7 +2794,6 @@
           "file_path",
           "procedure"
         ],
-        "title": "run_macroArguments",
         "type": "object"
       },
       "name": "xlide_run_macro",
@@ -3198,27 +2810,23 @@
         "properties": {
           "file_path": {
             "description": "Absolute path to the Office file.",
-            "title": "File Path",
             "type": "string"
           },
           "module_name": {
             "default": "",
             "description": "Run only this module's tests. Empty runs every module's.",
-            "title": "Module Name",
             "type": "string"
           },
           "timeout": {
             "default": 0,
             "description": "Seconds allowed for each test.",
             "minimum": 0,
-            "title": "Timeout",
             "type": "number"
           }
         },
         "required": [
           "file_path"
         ],
-        "title": "run_testsArguments",
         "type": "object"
       },
       "name": "xlide_run_tests",
@@ -3244,50 +2852,42 @@
               }
             ],
             "default": null,
-            "description": "Arguments, in order. Scalars only.",
-            "title": "Args"
+            "description": "Arguments, in order. Scalars only."
           },
           "file_path": {
             "default": "",
             "description": "Run against this document instead of a new empty one.",
-            "title": "File Path",
             "type": "string"
           },
           "host": {
             "default": "excel",
             "description": "'excel', 'word', 'powerpoint' or 'access'. Ignored with file_path.",
-            "title": "Host",
             "type": "string"
           },
           "procedure": {
             "default": "",
             "description": "Procedure to call. Empty calls the first one in the source.",
-            "title": "Procedure",
             "type": "string"
           },
           "read_only": {
             "default": true,
             "description": "Open the document read-only.",
-            "title": "Read Only",
             "type": "boolean"
           },
           "source": {
             "description": "VBA source to inject.",
-            "title": "Source",
             "type": "string"
           },
           "timeout": {
             "default": 0,
             "description": "Seconds before the run is terminated.",
             "minimum": 0,
-            "title": "Timeout",
             "type": "number"
           }
         },
         "required": [
           "source"
         ],
-        "title": "run_vbaArguments",
         "type": "object"
       },
       "name": "xlide_run_vba",
@@ -3304,19 +2904,16 @@
         "properties": {
           "file_path": {
             "description": "Absolute path to the Office file.",
-            "title": "File Path",
             "type": "string"
           },
           "is_regex": {
             "default": false,
             "description": "Treat query as a regular expression.",
-            "title": "Is Regex",
             "type": "boolean"
           },
           "match_case": {
             "default": false,
             "description": "Match case. Off by default, because VBA itself ignores case.",
-            "title": "Match Case",
             "type": "boolean"
           },
           "max_results": {
@@ -3324,19 +2921,16 @@
             "description": "Return at most this many matches.",
             "maximum": 2000,
             "minimum": 1,
-            "title": "Max Results",
             "type": "integer"
           },
           "offset": {
             "default": 0,
             "description": "Skip this many matches before a page.",
             "minimum": 0,
-            "title": "Offset",
             "type": "integer"
           },
           "query": {
             "description": "Text or pattern to find.",
-            "title": "Query",
             "type": "string"
           }
         },
@@ -3344,7 +2938,6 @@
           "file_path",
           "query"
         ],
-        "title": "search_modulesArguments",
         "type": "object"
       },
       "name": "xlide_search_modules",
@@ -3361,22 +2954,18 @@
         "properties": {
           "file_path": {
             "description": "Absolute path to the Excel file.",
-            "title": "File Path",
             "type": "string"
           },
           "macro": {
             "description": "The procedure to run, as Proc or Module.Proc. Empty clears the link.",
-            "title": "Macro",
             "type": "string"
           },
           "shape_name": {
             "description": "Shape name, as xlide_list_shapes reports it.",
-            "title": "Shape Name",
             "type": "string"
           },
           "sheet": {
             "description": "Worksheet the shape is on.",
-            "title": "Sheet",
             "type": "string"
           }
         },
@@ -3386,7 +2975,6 @@
           "shape_name",
           "macro"
         ],
-        "title": "set_shape_macroArguments",
         "type": "object"
       },
       "name": "xlide_set_shape_macro",
@@ -3405,13 +2993,11 @@
             "properties": {
               "column": {
                 "description": "Column letter for a range/filter, or header name for a table.",
-                "title": "Column",
                 "type": "string"
               },
               "descending": {
                 "default": false,
                 "description": "Largest values first.",
-                "title": "Descending",
                 "type": "boolean"
               }
             },
@@ -3426,18 +3012,15 @@
           "cell_range": {
             "default": "",
             "description": "For target='range': block such as A1:D20.",
-            "title": "Cell Range",
             "type": "string"
           },
           "file_path": {
             "description": "Absolute path to the Excel file.",
-            "title": "File Path",
             "type": "string"
           },
           "header": {
             "default": false,
             "description": "For a range: leave its first row in place.",
-            "title": "Header",
             "type": "boolean"
           },
           "keys": {
@@ -3447,30 +3030,25 @@
             },
             "maxItems": 64,
             "minItems": 1,
-            "title": "Keys",
             "type": "array"
           },
           "match_case": {
             "default": false,
             "description": "Use case-sensitive text order.",
-            "title": "Match Case",
             "type": "boolean"
           },
           "sheet": {
             "description": "Worksheet name, matched without case.",
-            "title": "Sheet",
             "type": "string"
           },
           "table_name": {
             "default": "",
             "description": "For target='table': table name.",
-            "title": "Table Name",
             "type": "string"
           },
           "target": {
             "default": "range",
             "description": "range, table or filter.",
-            "title": "Target",
             "type": "string"
           }
         },
@@ -3479,7 +3057,6 @@
           "sheet",
           "keys"
         ],
-        "title": "sort_rowsArguments",
         "type": "object"
       },
       "name": "xlide_sort_rows",
@@ -3504,12 +3081,10 @@
               }
             ],
             "default": null,
-            "description": "New accessibility text; empty clears it.",
-            "title": "Alt Text"
+            "description": "New accessibility text; empty clears it."
           },
           "file_path": {
             "description": "Absolute path to the Excel file.",
-            "title": "File Path",
             "type": "string"
           },
           "height": {
@@ -3523,8 +3098,7 @@
               }
             ],
             "default": null,
-            "description": "New height in points.",
-            "title": "Height"
+            "description": "New height in points."
           },
           "hidden": {
             "anyOf": [
@@ -3536,8 +3110,7 @@
               }
             ],
             "default": null,
-            "description": "Hide or show the shape.",
-            "title": "Hidden"
+            "description": "Hide or show the shape."
           },
           "left": {
             "anyOf": [
@@ -3550,8 +3123,7 @@
               }
             ],
             "default": null,
-            "description": "New left position in points.",
-            "title": "Left"
+            "description": "New left position in points."
           },
           "linked_cell": {
             "anyOf": [
@@ -3563,8 +3135,7 @@
               }
             ],
             "default": null,
-            "description": "Forms control link; empty clears it.",
-            "title": "Linked Cell"
+            "description": "Forms control link; empty clears it."
           },
           "list_range": {
             "anyOf": [
@@ -3576,8 +3147,7 @@
               }
             ],
             "default": null,
-            "description": "Forms list source; empty clears it.",
-            "title": "List Range"
+            "description": "Forms list source; empty clears it."
           },
           "new_name": {
             "anyOf": [
@@ -3589,17 +3159,14 @@
               }
             ],
             "default": null,
-            "description": "New name; omit to keep the current one.",
-            "title": "New Name"
+            "description": "New name; omit to keep the current one."
           },
           "shape_name": {
             "description": "Current name from xlide_list_shapes.",
-            "title": "Shape Name",
             "type": "string"
           },
           "sheet": {
             "description": "Worksheet name, matched without case.",
-            "title": "Sheet",
             "type": "string"
           },
           "text": {
@@ -3612,8 +3179,7 @@
               }
             ],
             "default": null,
-            "description": "New caption or text; empty clears it.",
-            "title": "Text"
+            "description": "New caption or text; empty clears it."
           },
           "top": {
             "anyOf": [
@@ -3626,8 +3192,7 @@
               }
             ],
             "default": null,
-            "description": "New top position in points.",
-            "title": "Top"
+            "description": "New top position in points."
           },
           "width": {
             "anyOf": [
@@ -3640,8 +3205,7 @@
               }
             ],
             "default": null,
-            "description": "New width in points.",
-            "title": "Width"
+            "description": "New width in points."
           }
         },
         "required": [
@@ -3649,7 +3213,6 @@
           "sheet",
           "shape_name"
         ],
-        "title": "update_shapeArguments",
         "type": "object"
       },
       "name": "xlide_update_shape",
@@ -3666,7 +3229,6 @@
         "properties": {
           "file_path": {
             "description": "Absolute path to the Office file.",
-            "title": "File Path",
             "type": "string"
           },
           "max_results": {
@@ -3674,21 +3236,18 @@
             "description": "Most problems to return.",
             "maximum": 300,
             "minimum": 1,
-            "title": "Max Results",
             "type": "integer"
           },
           "offset": {
             "default": 0,
             "description": "Problems to skip.",
             "minimum": 0,
-            "title": "Offset",
             "type": "integer"
           }
         },
         "required": [
           "file_path"
         ],
-        "title": "validate_projectArguments",
         "type": "object"
       },
       "name": "xlide_validate_project",
@@ -3706,7 +3265,6 @@
           "allow_overwrite": {
             "default": false,
             "description": "Allow replacing cells that already hold data or formulas. Ask the user first. Without it, the write is refused before saving.",
-            "title": "Allow Overwrite",
             "type": "boolean"
           },
           "data": {
@@ -3715,29 +3273,24 @@
               "items": {},
               "type": "array"
             },
-            "title": "Data",
             "type": "array"
           },
           "file_path": {
             "description": "Absolute path to the Excel file.",
-            "title": "File Path",
             "type": "string"
           },
           "sheet": {
             "description": "Worksheet name, matched without case.",
-            "title": "Sheet",
             "type": "string"
           },
           "start_cell": {
             "description": "Top-left cell of the block, such as B2.",
-            "title": "Start Cell",
             "type": "string"
           },
           "timeout": {
             "default": 0,
             "description": "Seconds allowed if Excel has to do the write.",
             "minimum": 0,
-            "title": "Timeout",
             "type": "number"
           }
         },
@@ -3747,7 +3300,6 @@
           "start_cell",
           "data"
         ],
-        "title": "write_cellsArguments",
         "type": "object"
       },
       "name": "xlide_write_cells",
@@ -3765,46 +3317,38 @@
           "allow_invalidate_signature": {
             "default": false,
             "description": "Write to a digitally signed project, dropping the signature. Ask the user first.",
-            "title": "Allow Invalidate Signature",
             "type": "boolean"
           },
           "allow_protected": {
             "default": false,
             "description": "Write to a password-protected project. Ask the user first.",
-            "title": "Allow Protected",
             "type": "boolean"
           },
           "expected_content_token": {
             "default": "",
             "description": "The content_token from your read. Leave empty only when creating a module.",
-            "title": "Expected Content Token",
             "type": "string"
           },
           "file_path": {
             "description": "Absolute path to the Office file.",
-            "title": "File Path",
             "type": "string"
           },
           "include_diff": {
             "default": true,
             "description": "Include a unified diff of what changed. Off in a loop that writes many modules and reads none of them back.",
-            "title": "Include Diff",
             "type": "boolean"
           },
           "kind": {
             "default": "standard",
             "description": "Kind for a module being created: 'standard' or 'class'.",
-            "title": "Kind",
             "type": "string"
           },
           "module_name": {
             "description": "Module to write, or to create.",
-            "title": "Module Name",
             "type": "string"
           },
           "source": {
             "description": "The module's complete VBA source.",
-            "title": "Source",
             "type": "string"
           }
         },
@@ -3813,7 +3357,6 @@
           "module_name",
           "source"
         ],
-        "title": "write_moduleArguments",
         "type": "object"
       },
       "name": "xlide_write_module",
@@ -3830,13 +3373,11 @@
         "properties": {
           "action": {
             "description": "'set', 'rename', 'remove', 'load' or 'unload'.",
-            "title": "Action",
             "type": "string"
           },
           "cell": {
             "default": "A1",
             "description": "For load: the table's top-left cell.",
-            "title": "Cell",
             "type": "string"
           },
           "columns": {
@@ -3852,59 +3393,49 @@
               }
             ],
             "default": null,
-            "description": "For load: the column names the query returns, in order. Required, because the connection has to name them and nothing here runs the query to find out. Excel corrects them on the first refresh.",
-            "title": "Columns"
+            "description": "For load: the column names the query returns, in order. Required, because the connection has to name them and nothing here runs the query to find out. Excel corrects them on the first refresh."
           },
           "description": {
             "default": "",
             "description": "For set: the query's description.",
-            "title": "Description",
             "type": "string"
           },
           "expected_content_token": {
             "default": "",
             "description": "Optional read token to guard the change.",
-            "title": "Expected Content Token",
             "type": "string"
           },
           "file_path": {
             "description": "Absolute path to the Excel workbook.",
-            "title": "File Path",
             "type": "string"
           },
           "formula": {
             "default": "",
             "description": "For set: the whole M expression, such as 'let Source = 1 in Source'.",
-            "title": "Formula",
             "type": "string"
           },
           "group": {
             "default": "",
             "description": "For set on a new query: the folder in the Queries pane.",
-            "title": "Group",
             "type": "string"
           },
           "include_diff": {
             "default": true,
             "description": "For set: include a unified diff of the M that changed. Nothing to diff for the other actions.",
-            "title": "Include Diff",
             "type": "boolean"
           },
           "new_name": {
             "default": "",
             "description": "For rename: the new name.",
-            "title": "New Name",
             "type": "string"
           },
           "query_name": {
             "description": "The query to change.",
-            "title": "Query Name",
             "type": "string"
           },
           "sheet": {
             "default": "",
             "description": "For load: the worksheet. Empty uses the first.",
-            "title": "Sheet",
             "type": "string"
           }
         },
@@ -3913,7 +3444,6 @@
           "action",
           "query_name"
         ],
-        "title": "write_queryArguments",
         "type": "object"
       },
       "name": "xlide_write_query",
