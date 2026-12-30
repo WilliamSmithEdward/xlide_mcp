@@ -45,7 +45,7 @@ that cannot be undone is the user's decision.
 
 | Directory | Language | Status |
 |---|---|---|
-| [`python/`](python/) | Python 3.10+ | Reference implementation |
+| [`python/`](python/) | Python 3.11+ | Reference implementation |
 
 Other languages go in sibling directories. Python is normative: it tracks the
 upstream libraries, and ports track it. See [docs/porting.md](docs/porting.md).
