@@ -56,7 +56,7 @@ def build_contract() -> dict[str, Any]:
                 "name": tool.name,
                 "title": tool.title or "",
                 "description": tool.description or "",
-                "input_schema": tool.input_schema or {},
+                "input_schema": _strip_schema_titles(tool.input_schema or {}),
                 "annotations": {
                     "read_only": bool(annotations and annotations.read_only_hint),
                     "destructive": bool(annotations and annotations.destructive_hint),
@@ -85,6 +85,29 @@ def build_contract() -> dict[str, Any]:
     }
     body["digest"] = _digest(body)
     return body
+
+
+def _strip_schema_titles(node: Any) -> Any:
+    """Drop cosmetic JSON Schema ``title`` annotations from ``input_schema``.
+
+    Pydantic and ``mcp`` versions add or remove auto-generated ``title`` keys
+    on parameter and model schemas without changing the wire contract. Strip
+    them from schema objects while preserving any actual property or ``$defs``
+    entry literally named ``title`` (such as ``add_chart``'s ``title`` arg).
+    """
+    if isinstance(node, list):
+        return [_strip_schema_titles(item) for item in node]
+    if not isinstance(node, dict):
+        return node
+    cleaned: dict[str, Any] = {}
+    for key, value in node.items():
+        if key == "title":
+            continue
+        if key in ("properties", "$defs") and isinstance(value, dict):
+            cleaned[key] = {k: _strip_schema_titles(v) for k, v in value.items()}
+        else:
+            cleaned[key] = _strip_schema_titles(value)
+    return cleaned
 
 
 def _version(distribution: str, module_name: str) -> str:
